@@ -197,3 +197,7 @@ html.mob #logo{view-transition-name:none!important}
 .m-bg{top:-180px;bottom:-180px}
 .m-orb{margin-top:180px}
 html.mob,html.mob body{background:#e6eeed}
+/* edge-to-edge on iPhone (viewport-fit=cover): the background fills behind the status bar and toolbar,
+   and the header steps down below the status bar */
+html.mob .m-head{margin-top:env(safe-area-inset-top,0px)}
+html.mob .m-foot{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
