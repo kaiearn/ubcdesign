@@ -141,6 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <link rel="stylesheet" href="../m.css">
 <script src="../m.js"></script>
+<style id="noselect">/* text isn't highlightable; email addresses and text boxes still are */
+html{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable],a[href^="mailto:"],a[href^="mailto:"] *{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
 <div class="page" id="page">
