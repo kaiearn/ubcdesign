@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — DESUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1c20;--paper:#eef3f2;--font:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--paper);overflow-x:clip}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.page{position:relative;width:1920px;height:1080px;overflow:hidden;z-index:1}
+.a{position:absolute}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.orb.drift{animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-50px,40px) scale(1.06)}}
+#bggrid{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.hair{position:absolute;left:48px;width:1824px;height:1px;background:rgba(11,28,32,.35);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.3,.6,.2,1)}
+.built .hair{transform:none}
+.sq{position:absolute;width:9px;height:9px;background:rgba(11,28,32,.6)}
+#logo{position:absolute;left:1528px;top:68px;width:344px}
+#logo svg{display:block;width:344px;height:auto}
+#logo path{fill:var(--ink)}
+.lbl{font-size:12px;opacity:.55}
+.mono{font-family:var(--mono)}
+.frost{position:absolute;inset:0;background:rgba(247,253,251,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.edge{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.mk{position:absolute;background:rgba(11,28,32,.45)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:20px;font-size:14px;background:var(--ink);color:#f7fdfb;transition:background .3s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pill:hover{background:#103740;transform:translateY(-2px) scale(1.04);box-shadow:0 10px 22px rgba(11,28,32,.22)}
+.pill:active{transform:translateY(0) scale(.98);transition-duration:.1s}
+.pill span{transition:transform .3s}
+.pill:hover span{transform:translateX(3px)}
+.settled{--d:0s}
+.settled .card{transition:opacity 1s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+.settled .card:hover{transform:translateY(-8px);filter:drop-shadow(0 22px 34px rgba(11,28,32,.13))}
+.card .frost{transition:background .5s}
+.card:hover .frost{background:rgba(247,253,251,.82)}
+.card .edge path{transition:stroke-opacity .5s}
+.card:hover .edge path{stroke-opacity:1}
+.settled .mk{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rise{opacity:0;transform:translateY(18px);transition:opacity 1s ease var(--d,0s),transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.built .rise{opacity:1;transform:none}
+.row{display:block;position:relative;border-bottom:1px solid rgba(11,28,32,.18);padding:16px 0 14px;transition:background .3s,padding .4s cubic-bezier(.2,.8,.2,1)}
+.row:hover{background:rgba(247,253,251,.5);padding-left:8px}
+.row .k{font-size:20px;font-weight:300;opacity:.9}
+.row .v{font-size:12px;opacity:.6;margin-top:4px}
+.row .ar{position:absolute;right:8px;top:20px;font-size:16px;opacity:.7;transition:transform .3s,opacity .3s}
+.row:hover .ar{transform:translate(3px,-3px);opacity:1}
+.staff{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid rgba(11,28,32,.18)}
+.staff:last-child{border-bottom:0;margin-bottom:0}
+.staff h3{font-size:22px;font-weight:300;opacity:.92}
+.staff p{font-size:12px;opacity:.6;margin-top:6px;line-height:1.4}
+.staff .em{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.staff .em a{display:inline-block;font:12px var(--mono);opacity:.85;border-bottom:1px solid transparent;transition:border-color .3s,opacity .3s,transform .3s}
+.staff .em a:hover{opacity:1;border-color:rgba(11,28,32,.5);transform:translateX(3px)}
+.staff h3{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.staff:hover h3{transform:translateX(4px)}
+#sub i{display:inline-block;width:6px;height:15px;margin-left:3px;vertical-align:-2px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+#fx,#trail{position:fixed;inset:0;pointer-events:none}
+#cross{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.xorb{position:absolute;border-radius:50%;filter:blur(30px);will-change:transform}
+#fx{z-index:0}#trail{z-index:5}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.5}
+
+@media (max-width:760px){
+  .page{width:auto;height:auto;zoom:1!important;padding:0 20px 40px}
+  .a:not(.card *){position:static!important;width:auto!important;height:auto!important}
+  #bggrid,.orb.drift,.hair,.sq,.mk{display:none!important}
+  #logo{position:static;display:block;width:140px;margin:24px 0 0 auto}#logo svg{width:140px}
+  h1{font-size:76px!important;margin-top:30px}
+  #sub{margin-top:10px;width:auto!important}
+  .lbl.a{display:block;margin-top:50px}
+  .card,.card.a{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin-top:14px}
+  .card .in{position:relative!important;inset:auto!important;padding:26px 24px}
+  .card .frost{clip-path:none!important;border-radius:20px;border:1px solid #fff}
+  .card .edge{display:none}
+  .foot{margin-top:50px}
+}
+</style>
+<!-- page transitions: native cross-page fade where supported, scripted fade elsewhere -->
+<style id="page-transitions">
+@view-transition{navigation:auto}
+/* one shared logo spot on every page: same size + place regardless of how the page scales */
+@media (min-width:761px){
+  #logo.site-logo{position:absolute!important;left:calc(100vw*1570/1920)!important;top:calc(100vw*85/1920)!important;right:auto!important;
+    width:calc(100vw*304/1920)!important;height:auto!important;margin:0!important;transform:none!important;z-index:60}
+  #logo.site-logo svg{display:block;width:100%!important;height:auto!important}
+}
+
+#logo{view-transition-name:desus-logo}
+/* plain cross-dissolve: the old page stays solid underneath while the new one fades in on top, so nothing dips or flashes */
+::view-transition-group(root){animation-duration:.7s}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:vt-hold .7s linear both}
+::view-transition-new(root){animation:vt-in .7s cubic-bezier(.33,0,.2,1) both}
+::view-transition-group(desus-logo){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+::view-transition-old(desus-logo),::view-transition-new(desus-logo){animation-duration:.7s}
+@keyframes vt-hold{from{opacity:1}to{opacity:1}}
+@keyframes vt-in{from{opacity:0}to{opacity:1}}
+html.vt-fallback body{animation:vt-in .6s cubic-bezier(.33,0,.2,1) both}
+html.vt-leaving body{opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}html.vt-fallback body{animation:none}html.vt-leaving body{transition:none}}
+</style>
+<script>
+(() => {
+  if ('onpagereveal' in window) return;            // browser does the cross-page fade itself
+  const html = document.documentElement; html.classList.add('vt-fallback');
+  addEventListener('pageshow', e => { if (e.persisted) html.classList.remove('vt-leaving'); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault(); html.classList.add('vt-leaving');
+    setTimeout(() => { location.href = u.href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+  });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const l = document.getElementById('logo'); if (!l) return;
+  const home = document.createComment('logo'); l.before(home);
+  const place = () => { const d = innerWidth > 760;
+    if (d && l.parentElement !== document.body) { document.body.appendChild(l); l.classList.add('site-logo'); }
+    else if (!d && l.parentElement === document.body) { home.after(l); l.classList.remove('site-logo'); } };
+  place(); addEventListener('resize', place);
+});
+</script>
+<link rel="stylesheet" href="../m.css">
+<script src="../m.js"></script>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="orb drift" style="left:1000px;top:120px;width:760px;height:760px;background:radial-gradient(circle,rgba(11,28,32,.8) 0,rgba(16,55,64,.65) 40%,rgba(100,140,147,.32) 70%,rgba(183,208,213,0) 100%)"></div>
+  <div class="orb drift" style="left:40px;top:-120px;width:520px;height:520px;animation-duration:36s;background:radial-gradient(circle,rgba(100,140,147,.4) 0,rgba(183,208,213,.25) 60%,rgba(183,208,213,0) 100%)"></div>
+  <div class="orb drift" style="left:1500px;top:760px;width:520px;height:520px;animation-duration:40s;background:radial-gradient(circle,rgba(16,55,64,.45) 0,rgba(100,140,147,.2) 60%,rgba(183,208,213,0) 100%)"></div>
+  <svg id="bggrid" aria-hidden="true"></svg>
+
+  <div class="hair" style="top:46px"></div><div class="sq" style="left:44px;top:42px"></div>
+  <a id="logo" href="../" aria-label="DESUS home"><svg viewBox="40 99 307 49"></svg></a>
+
+  <h1 class="a rise" style="left:230px;top:230px;font-size:150px;font-weight:300;line-height:1;letter-spacing:-.01em;opacity:.92">contact</h1>
+  <p id="sub" class="a" style="left:236px;top:420px;width:440px;font-size:15px;line-height:1.5;opacity:.7" aria-label="reach the exec team, or the bdes staff who run the program."><span></span><i aria-hidden="true"></i></p>
+
+  <p class="lbl a rise" style="left:830px;top:220px;--d:.15s">[01]  executives</p>
+  <section class="card a rise" id="execs" style="left:830px;top:250px;width:420px;height:520px;--d:.2s">
+    <span class="frost" style="clip-path:path('M20 0H380L420 40V500Q420 520 400 520H20Q0 520 0 500V20Q0 0 20 0Z')"></span>
+    <svg class="edge" width="420" height="520" viewBox="0 0 420 520" fill="none" aria-hidden="true"><path d="M20 .5H380L419.5 40V500Q419.5 519.5 400 519.5H20Q.5 519.5 .5 500V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+    <div class="in a" style="inset:36px 32px 32px">
+      <p style="font-size:16px;line-height:1.5;opacity:.85">To contact any of the DESUS executive team and see what each of them does, head over to the exec page for their contact info.</p>
+      <a class="pill" href="../about/#execs" style="margin-top:30px">meet the execs <span>→</span></a>
+      <p class="mono" style="font-size:10px;opacity:.5;margin-top:44px">&gt; socials</p>
+      <div id="socials" style="margin-top:10px;border-top:1px solid rgba(11,28,32,.45)"></div>
+      <p class="mono" id="socnote" style="font-size:10px;opacity:.45;margin-top:28px"></p>
+    </div>
+  </section>
+
+  <p class="lbl a rise" style="left:1310px;top:220px;--d:.3s">[02]  bdes support staff</p>
+  <section class="card a rise" id="staffcard" style="left:1310px;top:250px;width:460px;height:520px;--d:.35s">
+    <span class="frost" style="clip-path:path('M20 0H420L460 40V500Q460 520 440 520H20Q0 520 0 500V20Q0 0 20 0Z')"></span>
+    <svg class="edge" width="460" height="520" viewBox="0 0 460 520" fill="none" aria-hidden="true"><path d="M20 .5H420L459.5 40V500Q459.5 519.5 440 519.5H20Q.5 519.5 .5 500V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+    <div class="in a" id="staff" style="inset:36px 32px 32px"></div>
+  </section>
+
+  <div class="hair" style="top:1030px;transition-delay:.2s"></div><div class="sq" style="left:1867px;top:1026px"></div>
+  <p class="a foot" style="left:48px;top:1042px;font-size:11px;opacity:.55">©design undergraduate society 2027<span class="kcredit" style="margin-left:20px;opacity:.8">· design by kai earn</span></p>
+  <p class="a" style="left:1780px;top:1042px;font-size:11px;opacity:.55">ver 2027.1</p>
+</div>
+
+<div id="cross" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s);
+const el = (p,tag,a={}) => { const n = document.createElementNS(NS,tag); for (const k in a) n.setAttribute(k,a[k]); p.appendChild(n); return n; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- content (would come from the CMS) ----------
+const SUBLINE = 'reach the exec team, or the bdes staff who run the program.';
+const SOCIALS = [
+  {name:'instagram', handle:'@desus.ubc', url:'https://www.instagram.com/desus.ubc/'},
+  {name:'linkedin', handle:'ubc design undergraduate society', url:'https://www.linkedin.com/company/ubc-design-undergraduate-society'}];
+const SOCIAL_NOTE = 'dms open — we usually reply within a few days';
+const STAFF = [
+  {name:'Joseph Dahmen', role:'associate professor + chair, bachelor of design', emails:['jdahmen@sala.ubc.ca']},
+  {name:'Tamara Ross', role:'associate director, administration + academic operations', emails:['tross@sala.ubc.ca']},
+  {name:'Tara Deans', role:'manager, student services + recruitment', emails:['tdeans@sala.ubc.ca']},
+  {name:'Gabrielle Flores-Santiago', role:'undergraduate student support, bachelor of design', emails:['gflores-santiago@sala.ubc.ca','des@sala.ubc.ca']}];
+
+const LOGO = ["M41.9037 100.995C46.0556 100.94 50.4954 101 54.6083 101.025C62.6165 101.131 71.6521 100.189 77.9361 106.271C80.8062 109.049 83.5785 112.366 84.7509 116.281C87.1094 124.156 84.8074 132.488 79.3184 138.405C72.3516 145.281 65.6338 144.581 56.813 144.565L41.7848 144.527C41.5726 130.294 41.8326 115.289 41.9037 100.995Z","M140.982 101.693L147.859 101.67L147.734 117.62C136.466 117.871 123.626 117.517 112.236 117.482L104.839 117.468C104.83 112.318 104.856 107.167 104.914 102.016C116.937 102.03 128.96 101.923 140.982 101.693Z","M104.845 129.163L147.679 129.748C147.671 134.928 147.614 140.107 147.509 145.286L119.729 145.045C114.955 145.002 109.454 145.078 104.743 144.774C104.741 139.702 104.642 134.198 104.845 129.163Z","M184 102.325C191.727 101.196 212.512 103.212 211.393 114.158C211.151 116.523 211.38 119.335 211.382 121.752C207.48 120.745 201.288 120.121 197.2 119.606C189.245 118.524 176.062 117.201 168.949 113.05C168.15 112.523 167.077 111.192 167.068 110.245C167.009 103.922 179.75 102.737 184 102.325Z","M167.103 126.943C176.49 128.598 185.947 129.645 195.343 131.057C199.909 132.014 207.655 132.293 210.767 136.175C213.012 138.972 210.259 141.504 208.056 143.042C201.584 146.411 193.518 146.587 186.398 146.195C171.87 145.397 166.189 142.077 167.103 126.943Z","M234.272 103.086L261.229 103.277C266.715 103.303 273.906 103.137 279.226 103.786C279.616 108.154 279.298 114.483 279.385 119.051C279.481 124.133 279.383 129.635 279.305 134.734C279.25 138.153 278.125 140.192 275.575 142.398C269.199 146.679 257.314 146.323 249.937 145.83C245.284 145.324 239.057 144.18 235.94 140.432C233.076 136.988 234.289 131.089 234.067 126.921C234.11 125.704 234.016 124.418 234.069 123.21C234.341 116.748 233.582 109.48 234.272 103.086Z","M318.119 102.326C318.494 102.273 319.543 102.237 319.997 102.237C327.04 102.245 337.497 102.612 343.006 107.575C345.796 110.088 345.491 113.162 345.454 116.506C345.443 118.247 345.454 119.988 345.489 121.729C341.29 120.724 335.671 120.15 331.333 119.605C323.45 118.537 309.885 117.176 302.905 112.918C302.166 112.407 301.147 111.117 301.16 110.226C301.263 103.893 313.883 102.75 318.119 102.326Z","M301.276 126.928C310.446 128.616 319.844 129.608 329.06 130.994C333.054 131.595 342.505 132.765 344.917 136.109C345.5 136.935 345.726 137.961 345.545 138.956C345.175 141.06 343.827 141.894 342.232 142.998C336.5 146.25 328.102 146.453 321.703 146.243C316.341 146.068 308.099 145.328 304.301 141.198C300.735 137.317 301.066 131.784 301.276 126.928Z"];
+LOGO.forEach(d => el($('#logo svg'),'path',{d}));
+
+$('#socials').innerHTML = SOCIALS.map(s => `<a class="row" href="${esc(s.url)}" target="_blank" rel="noopener"><p class="k">${esc(s.name)}</p><p class="v">${esc(s.handle)}</p><span class="ar" aria-hidden="true">↗</span></a>`).join('');
+$('#socnote').textContent = SOCIAL_NOTE;
+$('#staff').innerHTML = STAFF.map(s => `<div class="staff"><h3>${esc(s.name)}</h3><p>${esc(s.role)}</p><div class="em">${s.emails.map(e => `<a href="mailto:${esc(e)}">${esc(e)}  ↗</a>`).join('<span class="mono" style="font-size:12px;opacity:.4">·</span>')}</div></div>`).join('');
+
+// corner marks around the cards
+const marks = (x,y,w,h) => { let s = ''; for (const [mx,my,sx,sy] of [[x,y,-1,-1],[x+w,y,1,-1],[x,y+h,-1,1],[x+w,y+h,1,1]])
+  s += `<span class="mk rise" style="left:${sx<0?mx-22:mx+8}px;top:${my}px;width:14px;height:1px;--d:.5s"></span><span class="mk rise" style="left:${mx}px;top:${sy<0?my-22:my+8}px;width:1px;height:14px;--d:.5s"></span>`; return s; };
+$('#page').insertAdjacentHTML('beforeend', marks(830,250,420,520) + marks(1310,250,460,520));
+
+// ---------- fit ----------
+const page = $('#page'); let Z = 1;
+function fit(){ Z = innerWidth > 760 ? innerWidth/1920 : 1; page.style.zoom = innerWidth > 760 ? Z : ''; }
+addEventListener('resize', () => { fit(); sizeCanvases(); }); fit();
+
+// ---------- construction grid like the home page (draws in), particles run along it ----------
+const parts = [];
+{ const g = $('#bggrid'); g.setAttribute('width',1920); g.setAttribute('height',1080); const L = 48, COL = 1824/12;
+  const line = (x1,y1,x2,y2,op,d,t) => { const n = el(g,'line',{x1,y1,x2,y2,stroke:'#0b1c20','stroke-opacity':op}), len = Math.hypot(x2-x1,y2-y1);
+    if (!reduce) { n.style.strokeDasharray = len; n.style.strokeDashoffset = len; n.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:t*1000,delay:d*1000,easing:'cubic-bezier(.3,.6,.2,1)',fill:'forwards'}); }
+    parts.push({seg:[x1,y1,x2,y2], len}); };
+  for (let i = 0; i <= 12; i++) line(L+i*COL, 46, L+i*COL, 1030, i%3===0 ? .08 : .045, .05*i, 1.0);
+  [250,550,780].forEach((y,i) => line(0,y,1920,y,.05,.25+i*.12,1.2));
+  const fade = (n,d) => { if (!reduce) n.animate([{opacity:0},{opacity:1}],{duration:800,delay:d*1000,fill:'backwards'}); };
+  const cg = el(g,'g',{stroke:'#0b1c20','stroke-opacity':.3}); fade(cg,.9);
+  [[3,250],[6,550],[9,250],[9,780],[3,780],[12,550]].forEach(([i,y]) => { const x = L+i*COL; el(cg,'line',{x1:x-6,y1:y,x2:x+7,y2:y}); el(cg,'line',{x1:x,y1:y-6,x2:x,y2:y+7}); });
+  const nums = el(g,'g',{'font-size':9,fill:'#0b1c20','fill-opacity':.3,'font-family':'IBM Plex Mono,monospace'}); fade(nums,.7);
+  for (let i = 0; i < 12; i++) el(nums,'text',{x:L+i*COL+6,y:64}).textContent = String(i+1).padStart(2,'0'); }
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('built'), reduce ? 0 : 450));
+setTimeout(() => document.body.classList.add('settled'), reduce ? 0 : 2200);
+document.querySelectorAll('.card').forEach((c,ci) => { const ms = [...document.querySelectorAll('.mk')].slice(ci*8, ci*8+8);
+  const out = [[-1,-1],[-1,-1],[1,-1],[1,-1],[-1,1],[-1,1],[1,1],[1,1]];
+  c.addEventListener('pointerenter', () => ms.forEach((m,k) => m.style.transform = `translate(${out[k][0]*6}px,${out[k][1]*6 - 8}px)`));
+  c.addEventListener('pointerleave', () => ms.forEach(m => m.style.transform = '')); });
+
+// typing subline
+{ const sp = $('#sub span'); if (reduce) sp.textContent = SUBLINE; else { let i = 0; setTimeout(function t(){ sp.textContent = SUBLINE.slice(0, ++i); if (i < SUBLINE.length) setTimeout(t, 22 + Math.random()*40); }, 1100); } }
+
+// ---------- orbs drifting across ----------
+function crossOrb(){
+  if (reduce) return;
+  const d = 140 + Math.random()*160, ltr = Math.random() < .5, y = innerHeight*(.15 + Math.random()*.7), dur = 28 + Math.random()*16;
+  const o = document.createElement('div'); o.className = 'xorb';
+  o.style.cssText = `width:${d}px;height:${d}px;top:${y-d/2}px;left:${ltr ? -d : innerWidth}px;background:radial-gradient(circle,rgba(16,55,64,${.45+Math.random()*.2}) 0,rgba(100,140,147,.25) 55%,rgba(183,208,213,0) 100%)`;
+  $('#cross').appendChild(o);
+  const dx = (innerWidth + d) * (ltr ? 1 : -1), wave = (Math.random()-.5)*120;
+  o.animate([{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${wave}px)`},{transform:`translate(${dx}px,0)`}],{duration:dur*1000,easing:'linear'}).finished.then(() => o.remove());
+  setTimeout(crossOrb, 9000 + Math.random()*14000);
+}
+setTimeout(crossOrb, 2500);
+
+// ---------- grain ----------
+{ const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d'), im = g.createImageData(180,180);
+  for (let i = 0; i < im.data.length; i += 4) { im.data[i]=11; im.data[i+1]=28; im.data[i+2]=32; im.data[i+3]=Math.random()*38; }
+  g.putImageData(im,0,0); $('#grain').style.backgroundImage = `url(${c.toDataURL()})`; }
+
+// ---------- particles + cursor trail ----------
+const fx = $('#fx'), fxc = fx.getContext('2d'), tr = $('#trail'), trc = tr.getContext('2d');
+function sizeCanvases(){ const d = Math.min(devicePixelRatio||1,2); for (const [c,x] of [[fx,fxc],[tr,trc]]) { c.width = innerWidth*d; c.height = innerHeight*d; c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px'; x.setTransform(d,0,0,d,0,0); } }
+sizeCanvases();
+const streaks = []; let spawnAt = 2200;
+function drawFx(dt, now){
+  fxc.clearRect(0,0,innerWidth,innerHeight);
+  if (innerWidth <= 760 || reduce) return;
+  const pr = page.getBoundingClientRect(), z = pr.height/1080;
+  if (now > spawnAt && streaks.length < 5) { const p = parts[(Math.random()*parts.length)|0], dir = Math.random() < .5 ? 1 : -1;
+    streaks.push({p, t: dir > 0 ? 0 : 1, dir, sp: (380+Math.random()*620)/p.len, len: 40+Math.random()*100, a: .25+Math.random()*.25}); spawnAt = now + 500 + Math.random()*1100; }
+  for (let i = streaks.length-1; i >= 0; i--) {
+    const s = streaks[i], [x1,y1,x2,y2] = s.p.seg; s.t += s.dir*s.sp*dt;
+    const tt = s.t - s.dir*s.len/s.p.len;
+    if ((s.dir > 0 && tt > 1) || (s.dir < 0 && tt < 0)) { streaks.splice(i,1); continue; }
+    const cl = v => Math.max(0, Math.min(1, v)), h = cl(s.t), tl = cl(tt);
+    const hx = pr.left + (x1+(x2-x1)*h)*z, hy = pr.top + (y1+(y2-y1)*h)*z, tx = pr.left + (x1+(x2-x1)*tl)*z, ty = pr.top + (y1+(y2-y1)*tl)*z;
+    const g = fxc.createLinearGradient(tx,ty,hx,hy); g.addColorStop(0,'rgba(11,28,32,0)'); g.addColorStop(1,`rgba(11,28,32,${s.a})`);
+    fxc.strokeStyle = g; fxc.lineWidth = 1.2*Math.max(z,.6); fxc.beginPath(); fxc.moveTo(tx,ty); fxc.lineTo(hx,hy); fxc.stroke();
+    fxc.fillStyle = `rgba(11,28,32,${s.a+.15})`; fxc.fillRect(hx-1,hy-1,2,2);
+  }
+}
+const mouse = {x:-999,y:-999,t:0}, fol = {x:-999,y:-999}, pts = [];
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); if (fol.x < -900) { fol.x = mouse.x; fol.y = mouse.y; } });
+function drawTrail(now){
+  trc.clearRect(0,0,innerWidth,innerHeight); if (fol.x < -900 || reduce) return;
+  fol.x += (mouse.x-fol.x)*.22; fol.y += (mouse.y-fol.y)*.22; pts.push({x:fol.x,y:fol.y}); if (pts.length > 26) pts.shift();
+  const fade = 1 - Math.min(1, Math.max(0, (now - mouse.t - 400)/900)); if (fade <= 0) return;
+  for (let i = 0; i < pts.length; i++) { const k = pts.length > 1 ? i/(pts.length-1) : 1, r = 10 + 26*(1-k*.45), a = (.015+.07*k)*fade;
+    const g = trc.createRadialGradient(pts[i].x,pts[i].y,0,pts[i].x,pts[i].y,r); g.addColorStop(0,`rgba(16,55,64,${a})`); g.addColorStop(1,'rgba(100,140,147,0)');
+    trc.fillStyle = g; trc.beginPath(); trc.arc(pts[i].x,pts[i].y,r,0,Math.PI*2); trc.fill(); }
+}
+let last = performance.now();
+function loop(now){ requestAnimationFrame(loop); const dt = Math.min(.05,(now-last)/1000); last = now; try { drawFx(dt, now); } catch(e) {} try { drawTrail(now); } catch(e) {} }
+requestAnimationFrame(loop);
+
+// ---------- phone layout (≤760px): matches "MOBILE — CONTACT" in Figma ----------
+if (window.M) M.mount({label:'[contact]', home:'../', build(main, {esc, panel}){
+  main.innerHTML = `
+    <h1 class="m-title m-r" style="font-size:60px">contact</h1>
+    <p class="m-text m-r m-type" id="m-sub" style="font-size:15px;line-height:22px;opacity:.85;margin-top:12px;min-height:44px"></p>
+    <p class="m-l m-r" style="margin-top:28px">[01]  executives</p>
+    ${panel(`<p class="m-text">To contact any of the DESUS executive team and see what each of them does, head over to the exec page for their contact info.</p>
+      <p style="margin:16px 0 0"><a class="m-pill dark" href="../about/#execs">meet the execs  →</a></p>
+      <p class="m-sub" style="margin-top:24px;opacity:.5">&gt; socials</p><div class="m-hr" style="background:rgba(11,28,32,.45);margin-top:6px"></div>
+      ${SOCIALS.map(s => `<a class="m-row" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="t"><b>${esc(s.name)}</b><span>${esc(s.handle)}</span></span><span class="ar" aria-hidden="true">↗</span></a>`).join('')}
+      <p class="m-sub" style="margin-top:14px">${esc(SOCIAL_NOTE)}</p>`, {ticks:true, cut:18, cls:'m-c'})}
+    <p class="m-l m-r" style="margin-top:28px">[02]  bdes support staff</p>
+    ${panel(STAFF.map(s => `<div class="m-staff"><h3>${esc(s.name)}</h3><p>${esc(s.role)}</p>${s.emails.map(e => `<a href="mailto:${esc(e)}">${esc(e)}  ↗</a>`).join('')}</div>`).join(''), {ticks:true, cut:18})}`;
+  // the subline types itself out
+  const sub = main.querySelector('#m-sub'); let i = 0;
+  if (reduce) sub.textContent = SUBLINE; else { const t = setInterval(() => { sub.textContent = SUBLINE.slice(0, ++i); if (i >= SUBLINE.length) clearInterval(t); }, 28); }
+}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DESUS — Design Undergraduate Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1c20;--paper:#eef3f2;--font:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--paper);overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- page transitions: native cross-page fade where supported, scripted fade elsewhere -->
+<style id="page-transitions">
+@view-transition{navigation:auto}
+/* one shared logo spot on every page: same size + place regardless of how the page scales */
+@media (min-width:761px){
+  #logo.site-logo{position:absolute!important;left:calc(100vw*1570/1920)!important;top:calc(100vw*85/1920)!important;right:auto!important;
+    width:calc(100vw*304/1920)!important;height:auto!important;margin:0!important;transform:none!important;z-index:60}
+  #logo.site-logo svg{display:block;width:100%!important;height:auto!important}
+}
+
+#logo{view-transition-name:desus-logo}
+@media (max-width:760px){#logo{view-transition-name:none}#mlogo{view-transition-name:desus-logo}}
+/* plain cross-dissolve: the old page stays solid underneath while the new one fades in on top, so nothing dips or flashes */
+::view-transition-group(root){animation-duration:.7s}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:vt-hold .7s linear both}
+::view-transition-new(root){animation:vt-in .7s cubic-bezier(.33,0,.2,1) both}
+::view-transition-group(desus-logo){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+::view-transition-old(desus-logo),::view-transition-new(desus-logo){animation-duration:.7s}
+@keyframes vt-hold{from{opacity:1}to{opacity:1}}
+@keyframes vt-in{from{opacity:0}to{opacity:1}}
+html.vt-fallback body{animation:vt-in .6s cubic-bezier(.33,0,.2,1) both}
+html.vt-leaving body{opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}html.vt-fallback body{animation:none}html.vt-leaving body{transition:none}}
+</style>
+<script>
+(() => {
+  if ('onpagereveal' in window) return;            // browser does the cross-page fade itself
+  const html = document.documentElement; html.classList.add('vt-fallback');
+  addEventListener('pageshow', e => { if (e.persisted) html.classList.remove('vt-leaving'); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault(); html.classList.add('vt-leaving');
+    setTimeout(() => { location.href = u.href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+  });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const l = document.getElementById('logo'); if (!l) return;
+  const home = document.createComment('logo'); l.before(home);
+  const place = () => { const d = innerWidth > 760;
+    if (d && l.parentElement !== document.body) { document.body.appendChild(l); l.classList.add('site-logo'); }
+    else if (!d && l.parentElement === document.body) { home.after(l); l.classList.remove('site-logo'); } };
+  place(); addEventListener('resize', place);
+});
+</script>
+<script src="ical.js"></script>
+<link rel="stylesheet" href="m.css">
+<script src="m.js"></script>
+</head>
+<body>
+<h1 class="sr">DESUS, Design Undergraduate Society</h1>
+
+<style>
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);will-change:transform;opacity:0;transition:opacity 1.6s ease}
+.ready .orb{opacity:1}
+.o1{left:860px;top:120px;width:760px;height:760px;background:radial-gradient(circle,rgba(11,28,32,.9) 0,rgba(16,55,64,.75) 40%,rgba(100,140,147,.4) 70%,rgba(183,208,213,0) 100%);animation:d1 28s ease-in-out infinite alternate}
+.o2{left:-50px;top:-130px;width:620px;height:620px;background:radial-gradient(circle,rgba(100,140,147,.45) 0,rgba(183,208,213,.3) 60%,rgba(183,208,213,0) 100%);animation:d2 34s ease-in-out infinite alternate}
+.o3{left:1500px;top:720px;width:520px;height:520px;background:radial-gradient(circle,rgba(16,55,64,.55) 0,rgba(100,140,147,.3) 60%,rgba(183,208,213,0) 100%);animation:d3 30s ease-in-out infinite alternate}
+.o4{left:-360px;top:250px;width:200px;height:200px;background:radial-gradient(circle,rgba(16,55,64,.6) 0,rgba(100,140,147,.3) 55%,rgba(183,208,213,0) 100%);animation:across 32s linear infinite;animation-delay:-12s}
+.o5{left:-300px;top:640px;width:150px;height:150px;background:radial-gradient(circle,rgba(11,28,32,.5) 0,rgba(100,140,147,.25) 55%,rgba(183,208,213,0) 100%);animation:across 40s linear infinite;animation-delay:-40s;--w:50px}
+.o6{left:2060px;top:440px;width:170px;height:170px;background:radial-gradient(circle,rgba(16,55,64,.5) 0,rgba(100,140,147,.25) 55%,rgba(183,208,213,0) 100%);animation:back 36s linear infinite;animation-delay:-26s}
+@keyframes d1{to{transform:translate(-60px,40px) scale(1.06)}}
+@keyframes d2{to{transform:translate(120px,70px) scale(1.12)}}
+@keyframes d3{to{transform:translate(-90px,-60px) scale(.94)}}
+@keyframes across{0%{transform:translate(0,0)}50%{transform:translate(1350px,var(--w,-40px))}100%{transform:translate(2700px,0)}}
+@keyframes back{0%{transform:translate(0,0)}50%{transform:translate(-1350px,var(--w,30px))}100%{transform:translate(-2700px,0)}}
+#grid line,#grid circle,#grid path{vector-effect:non-scaling-stroke}
+.draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.ready .draw{transition:stroke-dashoffset var(--t,1.1s) cubic-bezier(.65,0,.25,1) var(--d,0s);stroke-dashoffset:0}
+.fade{opacity:0;transition:opacity .8s ease var(--d,0s)}
+.ready .fade{opacity:1}
+#fx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.year{position:absolute;left:1030px;top:410px;font-size:150px;font-weight:300;letter-spacing:-.01em;color:rgba(247,253,251,.9);line-height:1.2;font-variant-numeric:tabular-nums}
+#ss{font-size:28px;margin-left:10px;opacity:.7;vertical-align:top;position:relative;top:34px}
+.clocksub{position:absolute;left:1240px;top:598px;transform:translateX(-50%);text-align:center;font-size:11px;line-height:1.6;white-space:nowrap;color:rgba(247,253,251,.72);font-variant-numeric:tabular-nums}
+.t{position:absolute;white-space:pre;line-height:1.25}
+.caret{display:inline-block;width:6px;height:1em;background:var(--ink);opacity:.8;vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#log{position:absolute;left:404px;top:420px;width:380px;font-size:11px;line-height:1.5}
+#log div{white-space:pre;opacity:.5;transition:opacity .6s,transform .6s}
+#log div.now{opacity:.78}
+#log div.out{opacity:0;transform:translateY(-6px)}
+#logo{position:absolute;left:1570px;top:85px;width:304px;height:48px;opacity:0}
+#logo path,#intro path{fill:var(--ink)}
+</style>
+
+<div id="stage" aria-hidden="false">
+  <div class="orb o2"></div><div class="orb o3"></div><div class="orb o1"></div><div class="orb o4"></div><div class="orb o5"></div><div class="orb o6"></div>
+
+  <svg id="grid" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" style="position:absolute;inset:0" aria-hidden="true"></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+    <div class="year fade" style="--d:1.5s"><span id="hm">00:00</span><span id="ss">00</span></div>
+  <p class="clocksub fade" id="clocksub" style="--d:1.7s"></p>
+
+  <svg id="panels" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"></svg>
+
+  <p class="t fade" style="left:148px;top:286px;font-size:13px;opacity:.85;--d:1s">desus [design undergraduate society]</p>
+  <p class="t" id="desc" style="left:148px;top:322px;font-size:13px;color:rgba(11,28,32,.62)"></p>
+  <div id="log" aria-live="off"></div>
+  <p class="t fade" style="left:404px;top:600px;font-size:10px;opacity:.45;--d:1.6s">log</p>
+
+  <nav id="nav" aria-label="Main"></nav>
+
+  <p class="t fade" style="left:48px;top:1042px;font-size:11px;opacity:.55;--d:1.2s">©design undergraduate society 2027<span class="kcredit" style="margin-left:20px;opacity:.8">· design by kai earn</span></p>
+  <p class="t fade" style="left:1780px;top:1042px;font-size:11px;opacity:.55;--d:1.2s">ver 2027.1</p>
+
+  <a id="logo" href="#" aria-label="DESUS home"><svg viewBox="40 99 307 49" width="304" height="48"></svg></a>
+</div>
+
+<style>
+.tile{position:absolute;width:250px;height:170px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .8s ease var(--d,0s);opacity:0;transform:translateY(24px);outline:none}
+.ready .tile{opacity:1;transform:none}
+.ready .tile:hover,.ready .tile:focus-visible{transform:translateY(-20px)}
+.frost{position:absolute;inset:0;clip-path:path("M20 0H214L250 36V150Q250 170 230 170H20Q0 170 0 150V20Q0 0 20 0Z");background:rgba(247,253,251,.52);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .5s,backdrop-filter .5s}
+.tile:hover .frost,.tile:focus-visible .frost{background:rgba(247,253,251,.3);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.tb{position:absolute;inset:0;overflow:visible}
+.tb path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1}
+.tile:focus-visible .tb path{stroke:var(--ink);stroke-width:1.5}
+.tile b{position:absolute;left:22px;top:20px;font-size:18px;font-weight:400}
+.tile .pth{position:absolute;right:42px;top:24px;font-size:10px;opacity:.45;font-style:normal}
+.tile .idx{position:absolute;left:22px;top:146px;font-size:10px;opacity:.45;font-style:normal}
+.tile .pill{position:absolute;left:184px;top:128px;width:44px;height:24px;border-radius:12px;border:1px solid rgba(11,28,32,.35);display:grid;place-items:center;font-size:13px;transition:background .4s,color .4s,border-color .4s}
+.tile:hover .pill,.tile:focus-visible .pill{background:var(--ink);color:#f7fdfb;border-color:var(--ink)}
+.ring{position:absolute;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.8)}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:5}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.5}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+#intro{position:fixed;inset:0;z-index:10;background:#fff;display:grid;place-items:center}
+#intro svg{width:min(56vw,560px);height:auto;overflow:visible}
+#intro path{transform-box:fill-box;transform-origin:center}
+.mnav,.mhead,.mbody{display:none}
+@media (max-width:760px){
+  .tile,.ring,#panels,.t,#log,#desc,#logo,.year,.lens{display:none!important}
+  .mhead{display:block;position:fixed;left:20px;right:20px;top:20px;z-index:4}
+  #mlogo{display:block;width:140px;margin-left:auto;opacity:0}#mlogo svg{width:140px;height:auto}
+  #mlogo svg{width:150px;height:auto;display:block}
+  #mlogo path{fill:var(--ink)}
+  html,body{overflow:auto;height:auto;min-height:100%}
+  .clocksub,#grid text{display:none!important}
+  #mlogo{width:140px!important}#mlogo svg{width:140px!important}
+  #stage{position:fixed!important}
+  .mhead{top:14px;left:14px;right:14px}
+  .mbody{display:block;position:relative;z-index:3;padding:112px 24px 40px;min-height:100vh;font-family:var(--font)}
+  .mlbl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;opacity:.55;text-transform:lowercase}
+  .mclock{font-size:96px;font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:14px;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start;gap:6px}
+  .mclock sup{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:0;opacity:.6;margin-top:10px}
+  .msub{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.1em;opacity:.45;margin-top:14px;line-height:1.6}
+  .mtype{position:relative;margin-top:22px;padding:20px;display:grid;gap:10px}
+  .mframe{position:absolute;inset:0;background:rgba(247,253,251,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);z-index:-1}
+  .mtype .cm{position:absolute;background:rgba(11,28,32,.35)}
+  .mtype .cm.a{left:-12px;top:0;width:9px;height:1px}.mtype .cm.b{right:-12px;top:0;width:9px;height:1px}.mtype .cm.c{left:-12px;bottom:0;width:9px;height:1px}.mtype .cm.d{right:-12px;bottom:0;width:9px;height:1px}
+  .mnow{font-size:15px;font-weight:300;line-height:1.45;min-height:44px}
+  .mnav{display:grid;position:relative;margin-top:26px;gap:10px}
+  .mnav a{position:relative;display:flex!important;align-items:center;gap:12px;padding:14px 18px!important;background:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(14px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .mnav a::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(247,253,251,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);transition:background .25s}
+  .mnav a .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;opacity:.45}
+  .mnav a .l{flex:1;font-size:22px;font-weight:300}
+  .mnav a .p{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--ink);color:#f7fdfb;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;transition:transform .25s}
+  .mnav a:active{transform:translateY(-2px)}.mnav a:active::before{background:rgba(247,253,251,.8)}.mnav a:active .p{transform:translateX(3px)}
+  body.ready .mnav a{animation:mup .7s cubic-bezier(.2,.8,.2,1) both}
+  .mrise{opacity:0}body.ready .mrise{animation:mup .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+  @keyframes mup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .mfoot{display:flex;justify-content:space-between;margin-top:34px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9px;opacity:.45}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(247,253,251,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:14px 26px 14px 14px;font-size:16px}
+}
+</style>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div class="mhead"><a id="mlogo" href="#" aria-label="DESUS home"><svg viewBox="40 99 307 49"></svg></a></div>
+<main class="mbody" aria-label="DESUS home (mobile)">
+  <p class="mlbl mrise" id="mcity" style="--d:.2s">local time</p>
+  <p class="mclock mrise" style="--d:.3s"><span id="mhm">00:00</span><sup id="mss">00</sup></p>
+  <p class="msub mrise" id="msub" style="--d:.4s"></p>
+  <section class="mtype mrise" style="--d:.5s" aria-live="polite"><span class="mframe"></span><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+    <p class="mlbl">&gt; now</p><p class="mnow" id="mnow"></p></section>
+  <nav class="mnav" aria-label="Main (mobile)" id="mnav"></nav>
+  <footer class="mfoot"><span>©design undergraduate society 2027<span class="kcredit" style="margin-left:20px;opacity:.8">· design by kai earn</span></span><span>ver 2027.1</span></footer>
+</main>
+<div id="intro" class="m-keep" aria-hidden="true"><svg viewBox="40 99 307 49"></svg></div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the logo-forming intro plays once per visit; coming back to home later is a simple fade
+const seenIntro = (() => { try { return sessionStorage.getItem('desus-intro') === '1'; } catch(_) { return false; } })();
+try { sessionStorage.setItem('desus-intro', '1'); } catch(_) {}
+const skip = reduce || seenIntro || /static/.test(location.search);
+// while the intro plays, the corner logo is hidden, so it sits out of the page-to-page logo glide
+if (!skip) document.getElementById('logo').style.viewTransitionName = 'none';
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+
+// ---------- logo paths (from the Figma wordmark) ----------
+const LOGO = [
+"M41.9037 100.995C46.0556 100.94 50.4954 101 54.6083 101.025C62.6165 101.131 71.6521 100.189 77.9361 106.271C80.8062 109.049 83.5785 112.366 84.7509 116.281C87.1094 124.156 84.8074 132.488 79.3184 138.405C72.3516 145.281 65.6338 144.581 56.813 144.565L41.7848 144.527C41.5726 130.294 41.8326 115.289 41.9037 100.995Z",
+"M140.982 101.693L147.859 101.67L147.734 117.62C136.466 117.871 123.626 117.517 112.236 117.482L104.839 117.468C104.83 112.318 104.856 107.167 104.914 102.016C116.937 102.03 128.96 101.923 140.982 101.693Z",
+"M104.845 129.163L147.679 129.748C147.671 134.928 147.614 140.107 147.509 145.286L119.729 145.045C114.955 145.002 109.454 145.078 104.743 144.774C104.741 139.702 104.642 134.198 104.845 129.163Z",
+"M184 102.325C191.727 101.196 212.512 103.212 211.393 114.158C211.151 116.523 211.38 119.335 211.382 121.752C207.48 120.745 201.288 120.121 197.2 119.606C189.245 118.524 176.062 117.201 168.949 113.05C168.15 112.523 167.077 111.192 167.068 110.245C167.009 103.922 179.75 102.737 184 102.325Z",
+"M167.103 126.943C176.49 128.598 185.947 129.645 195.343 131.057C199.909 132.014 207.655 132.293 210.767 136.175C213.012 138.972 210.259 141.504 208.056 143.042C201.584 146.411 193.518 146.587 186.398 146.195C171.87 145.397 166.189 142.077 167.103 126.943Z",
+"M234.272 103.086L261.229 103.277C266.715 103.303 273.906 103.137 279.226 103.786C279.616 108.154 279.298 114.483 279.385 119.051C279.481 124.133 279.383 129.635 279.305 134.734C279.25 138.153 278.125 140.192 275.575 142.398C269.199 146.679 257.314 146.323 249.937 145.83C245.284 145.324 239.057 144.18 235.94 140.432C233.076 136.988 234.289 131.089 234.067 126.921C234.11 125.704 234.016 124.418 234.069 123.21C234.341 116.748 233.582 109.48 234.272 103.086Z",
+"M318.119 102.326C318.494 102.273 319.543 102.237 319.997 102.237C327.04 102.245 337.497 102.612 343.006 107.575C345.796 110.088 345.491 113.162 345.454 116.506C345.443 118.247 345.454 119.988 345.489 121.729C341.29 120.724 335.671 120.15 331.333 119.605C323.45 118.537 309.885 117.176 302.905 112.918C302.166 112.407 301.147 111.117 301.16 110.226C301.263 103.893 313.883 102.75 318.119 102.326Z",
+"M301.276 126.928C310.446 128.616 319.844 129.608 329.06 130.994C333.054 131.595 342.505 132.765 344.917 136.109C345.5 136.935 345.726 137.961 345.545 138.956C345.175 141.06 343.827 141.894 342.232 142.998C336.5 146.25 328.102 146.453 321.703 146.243C316.341 146.068 308.099 145.328 304.301 141.198C300.735 137.317 301.066 131.784 301.276 126.928Z"];
+const fillLogo = svg => LOGO.forEach(d => { const p = document.createElementNS(NS,'path'); p.setAttribute('d', d); svg.appendChild(p); });
+fillLogo($('#logo svg')); fillLogo($('#intro svg')); fillLogo($('#mlogo svg'));
+
+// ---------- construction grid + hairlines (draw in) ----------
+const grid = $('#grid');
+const el = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+const drawLine = (x1,y1,x2,y2,op,d,t) => { const l = Math.hypot(x2-x1,y2-y1); const n = el(grid,'line',{x1,y1,x2,y2,stroke:'#0b1c20','stroke-opacity':op,class:'draw'}); n.style.setProperty('--l',l); n.style.setProperty('--d',d+'s'); if(t) n.style.setProperty('--t',t+'s'); return n; };
+const L = 48, COL = 1824/12;
+for (let i = 0; i <= 12; i++) drawLine(L+i*COL, 46, L+i*COL, 1030, i%3===0 ? .08 : .045, .05*i, 1.0);
+[250,550,780].forEach((y,i) => drawLine(0,y,1920,y,.05,.25+i*.12,1.2));
+drawLine(48,46.5,1872,46.5,.35,0,.9); drawLine(48,1030.5,1872,1030.5,.35,.15,.9);
+const sq = (x,y,d) => { const r = el(grid,'rect',{x,y,width:9,height:9,fill:'#0b1c20','fill-opacity':.6,class:'fade'}); r.style.setProperty('--d',d+'s'); };
+sq(44,42,.1); sq(1867,1026,.3);
+const CROSS = [[3,250],[6,550],[9,250],[9,780],[3,780],[12,550]];
+const crossG = el(grid,'g',{class:'fade',stroke:'#0b1c20','stroke-opacity':.3}); crossG.style.setProperty('--d','.9s');
+CROSS.forEach(([i,y]) => { const x = L+i*COL; el(crossG,'line',{x1:x-6,y1:y,x2:x+7,y2:y}); el(crossG,'line',{x1:x,y1:y-6,x2:x,y2:y+7}); });
+const nums = el(grid,'g',{class:'fade','font-size':9,fill:'#0b1c20','fill-opacity':.3,'font-family':'Helvetica Neue,Helvetica,Inter,Arial,sans-serif'}); nums.style.setProperty('--d','.7s');
+for (let i = 0; i < 12; i++) el(nums,'text',{x:L+i*COL+6,y:64}).textContent = String(i+1).padStart(2,'0');
+const circ = el(grid,'circle',{cx:1240,cy:500,r:320,stroke:'#0b1c20','stroke-opacity':.12,'stroke-dasharray':'4 6',class:'fade'}); circ.style.setProperty('--d','1s');
+drawLine(1226,500,1255,500,.12,1,.5); drawLine(1240,486,1240,515,.12,1,.5);
+
+// ---------- panels with cut corners (trace in) ----------
+const panels = $('#panels');
+const chamfer = (w,h,c) => `M28 .5H${w-c}L${w-.5} ${c}V${h-28}Q${w-.5} ${h-.5} ${w-28} ${h-.5}H28Q.5 ${h-.5} .5 ${h-28}V28Q.5 .5 28 .5Z`;
+[[120,250,560,300,110,.28,.6],[380,330,420,300,90,.18,.8]].forEach(([x,y,w,h,c,op,d]) => {
+  const p = el(panels,'path',{d:chamfer(w,h,c),transform:`translate(${x} ${y})`,stroke:'#0b1c20','stroke-opacity':op,class:'draw'});
+  const len = 2*(w+h); p.style.setProperty('--l',len); p.style.setProperty('--d',d+'s'); p.style.setProperty('--t','1.3s');
+});
+[[140,520],[400,270],[770,600]].forEach(([x,y],i) => { const g = el(panels,'g',{class:'fade',stroke:'#0b1c20','stroke-opacity':.45}); g.style.setProperty('--d',(1.3+i*.1)+'s');
+  el(g,'circle',{cx:x+8,cy:y+8,r:7.5}); el(g,'path',{d:`M${x+8} ${y+4}V${y+12}M${x+4} ${y+8}H${x+12}`}); });
+
+// ---------- nav tiles ----------
+const PAGES = [['about','/about','01'],['student work','/work','02'],['resources','/resources','03'],['events','/events','04'],['contact us','/contact','05']];
+const nav = $('#nav'), mnav = $('#mnav');
+const ticks = Array.from({length:13},(_,k)=>`<rect x="${62+k*9}" y="150" width="1" height="${k%4===0?7:4}" fill="#0b1c20" fill-opacity=".3"/>`).join('');
+PAGES.forEach(([label,path,idx],i) => {
+  const a = document.createElement('a'); a.className = 'tile'; a.href = path.slice(1)+'/';
+  a.style.left = (120+i*274)+'px'; a.style.top = '800px'; a.style.setProperty('--d',(1.6+i*.08)+'s');
+  a.innerHTML = `<span class="frost"></span><svg class="tb" viewBox="0 0 250 170" width="250" height="170" aria-hidden="true"><path d="M20 .5H213.5L249.5 36.5V150Q249.5 169.5 230 169.5H20Q.5 169.5 .5 150V20Q.5 .5 20 .5Z"/>${ticks}</svg><b>${label}</b><i class="pth">${path}</i><i class="idx">${idx}</i><span class="pill" aria-hidden="true">→</span>`;
+  nav.appendChild(a);
+  if (i < 4) { const r = document.createElement('span'); r.className = 'ring fade'; r.style.cssText = `left:${120+i*274+252}px;top:875px;--d:${1.9+i*.06}s`; nav.appendChild(r); }
+  const m = document.createElement('a'); m.href = a.href; m.style.animationDelay = (.6+i*.07)+'s'; m.innerHTML = `<span class="n">[${idx}]</span><span class="l">${label}</span><span class="p" aria-hidden="true">→</span>`; mnav.appendChild(m);
+});
+
+// ---------- stage scaling (1920×1080 design, fit to window) ----------
+const stage = $('#stage'); let S = 1, OX = 0, OY = 0;
+function fit(){
+  const W = innerWidth, H = innerHeight;
+  const mob = W <= 760;
+  S = mob ? H/1080 : Math.min(W/1920, H/1080);
+  OX = mob ? W*.55 - 1240*S : (W - 1920*S)/2; OY = mob ? 0 : (H - 1080*S)/2;
+  stage.style.transform = `translate(${OX}px,${OY}px) scale(${S})`;
+  const fx = $('#fx'), dpr = Math.min(devicePixelRatio||1, 2);
+  fx.width = Math.round(1920*S*dpr); fx.height = Math.round(1080*S*dpr);
+  fxc.setTransform(fx.width/1920,0,0,fx.height/1080,0,0);
+  const tr = $('#trail'); tr.width = W*dpr; tr.height = H*dpr; tr.style.width = W+'px'; tr.style.height = H+'px'; trc.setTransform(dpr,0,0,dpr,0,0);
+}
+const fxc = $('#fx').getContext('2d'), trc = $('#trail').getContext('2d');
+addEventListener('resize', fit); fit();
+
+// ---------- grain texture ----------
+{ const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d'); const im = g.createImageData(180,180);
+  for (let i = 0; i < im.data.length; i += 4) { im.data[i]=11;im.data[i+1]=28;im.data[i+2]=32; im.data[i+3]=Math.random()*38; }
+  g.putImageData(im,0,0); $('#grain').style.backgroundImage = `url(${c.toDataURL()})`; }
+
+// ---------- typing ----------
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function type(node, text, speed = 24){
+  const caret = document.createElement('span'); caret.className = 'caret';
+  if (reduce) { node.textContent = text; node.appendChild(caret); return caret; }
+  node.textContent = ''; const tn = document.createTextNode(''); node.append(tn, caret);
+  for (const ch of text) { tn.data += ch; await sleep(ch === '\n' ? speed*6 : speed + Math.random()*speed*.8); }
+  return caret;
+}
+const DESC = 'a student-run society for design\nundergrads: crits, workshops,\nsocials and a shared archive.\n\nstatus [open]';
+// The log only shows real, live things: today's / the next DESUS event (events calendar), whether the workshops
+// are open (shop calendars), the exec team (exec sheet), the archive and the latest podcast episode.
+const LIVE = { desusCal:'e956aeefefe3adcd87405f3c7543aee19af6d0ccae16da97029ee8eed1d3648a@group.calendar.google.com',
+  shops:[['lbr33mpp48kmj7t0tb3ekf3030@group.calendar.google.com','lasserre workshop'],['salaworkshop@gmail.com','dds workshop']],
+  execSheet:'1NabiYAvDUxrkx7HEYaTG-82htAO7tOLwm33k1XL3x6w', projects:72, latestProject:'storytime - reclaimed by time', latestEp:'beyond bdes ep 4 — natalie au' };
+let FEED = [   // shown until the live lines load (all true, nothing time-sensitive)
+  ['events','synced with the desus google calendar'], ['student work', `${LIVE.projects} projects in the archive`],
+  ['resources', `podcast: ${LIVE.latestEp}`], ['about','meet the 2026 — 27 exec team'], ['contact us','dms open on instagram @desus.ubc'] ];
+async function liveFeed(){
+  const lines = [], now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  const fD = d => d.toLocaleDateString('en',{weekday:'short', month:'short', day:'numeric'}).toLowerCase();
+  const fT = d => d.toLocaleTimeString('en',{hour:'numeric', minute:'2-digit'}).toLowerCase().replace(':00','').replace(/\s/g,' ');
+  const clean = t => String(t||'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\s+/g,' ').trim().toLowerCase();
+  const startOf = e => e[1].length > 10 ? new Date(e[1]) : (([y,m,d]) => new Date(y, m-1, d))(e[1].split('-').map(Number));
+  if (window.ICAL) {
+    try {
+      const ev = (await ICAL.events(LIVE.desusCal, day0, new Date(+day0 + 150*864e5))).filter(e => e[1].length > 10 || !/week|break|period|nominations/i.test(e[0]));
+      const today = ev.filter(e => same(startOf(e), now) && (e[1].length <= 10 || new Date(e[2]) > now));
+      if (today.length) lines.push(['events', `today: ${clean(today[0][0])}${today[0][1].length > 10 ? ' at ' + fT(new Date(today[0][1])) : ''}`]);
+      const next = ev.find(e => startOf(e) > now && !same(startOf(e), now));
+      lines.push(next ? ['events', `next up: ${clean(next[0])} — ${fD(startOf(next))}${next[1].length > 10 ? ', ' + fT(startOf(next)) : ''}`] : ['events', 'nothing posted yet — new dates coming soon']);
+    } catch(e) {}
+    for (const [id, name] of LIVE.shops) {
+      try {
+        const t = (await ICAL.events(id, day0, new Date(+day0 + 8*864e5))).filter(e => e[1].length > 10).map(e => [new Date(e[1]), new Date(e[2])]).sort((a,b) => a[0]-b[0]);
+        const open = t.find(([a,b]) => a <= now && now < b), nx = t.find(([a]) => a > now);
+        lines.push(['resources', open ? `${name} open now until ${fT(open[1])}` : nx ? `${name} closed — opens ${same(nx[0], now) ? 'today' : fD(nx[0])} ${fT(nx[0])}` : `${name} closed this week`]);
+      } catch(e) {}
+    }
+  }
+  try {
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${LIVE.execSheet}/gviz/tq?tqx=out:csv&sheet=Execs&range=A4:K80`);
+    if (r.ok) { const n = (await r.text()).split('\n').filter(l => /,"yes"\s*$/i.test(l)).length; if (n) lines.push(['about', `${n} execs on the 2026 — 27 team`]); }
+  } catch(e) {}
+  lines.push(['student work', `${LIVE.projects} projects in the archive`], ['student work', `latest: ${LIVE.latestProject}`], ['resources', `podcast: ${LIVE.latestEp}`], ['contact us', 'dms open on instagram @desus.ubc']);
+  FEED = lines; fi = 0;
+}
+liveFeed(); setInterval(liveFeed, 10*60*1000);
+const stamp = (minsAgo = 0) => { const d = new Date(Date.now() - minsAgo*60000); return '[' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ']'; };
+const log = $('#log'); let fi = 0, lastCaret = null;
+function seedLog(){
+  log.innerHTML = '<div>&gt; log [live]</div>';
+  FEED.slice(0, 3).forEach(([p,t]) => { fi++; const d = document.createElement('div'); d.textContent = `${stamp()}  ${p} — ${t}`; log.appendChild(d); });
+}
+async function feed(){
+  while (true) {
+    const [p,t] = FEED[fi++ % FEED.length];
+    log.querySelectorAll('.now').forEach(n => n.classList.remove('now'));
+    if (lastCaret) lastCaret.remove();
+    const rows = log.querySelectorAll('div:not(:first-child)');
+    if (rows.length >= 5) { rows[0].classList.add('out'); await sleep(500); rows[0].remove(); }
+    const d = document.createElement('div'); d.className = 'now'; log.appendChild(d);
+    lastCaret = await type(d, `${stamp()}  ${p} — ${t}`, 32);
+    await sleep(reduce ? 8000 : 2600 + Math.random()*2400);
+  }
+}
+
+// phone: the typing panel cycles the same live updates, one at a time
+async function mfeed(){
+  const el = $('#mnow'); let k = 0;
+  while (true) { if (innerWidth <= 760) { const [p,t] = FEED[k++ % FEED.length]; await type(el, `${p} — ${t}`, 30); await sleep(reduce ? 8000 : 3600); } else await sleep(1200); }
+}
+mfeed();
+
+// ---------- particles along the construction lines ----------
+const VX = Array.from({length:13},(_,i)=>L+i*COL), HY = [250,550,780];
+const parts = []; let spawnAt = 0, orbitA = 0;
+function spawn(now){
+  const v = Math.random() < .62, dir = Math.random() < .5 ? 1 : -1;
+  const sp = 380 + Math.random()*720, len = 40 + Math.random()*110;
+  if (v) { const x = VX[(Math.random()*13)|0]; parts.push({v, c:x, p: dir>0 ? 46-len : 1030+len, dir, sp, len, a:.25+Math.random()*.25}); }
+  else { const y = HY[(Math.random()*3)|0]; parts.push({v, c:y, p: dir>0 ? -len : 1920+len, dir, sp, len, a:.2+Math.random()*.2}); }
+  spawnAt = now + 350 + Math.random()*800;
+}
+function drawFx(dt, now){
+  fxc.clearRect(0,0,1920,1080);
+  if (now > spawnAt && parts.length < 8) spawn(now);
+  for (let i = parts.length-1; i >= 0; i--) {
+    const q = parts[i]; q.p += q.dir*q.sp*dt;
+    const head = q.p, tail = q.p - q.dir*q.len;
+    const g = q.v ? fxc.createLinearGradient(q.c,tail,q.c,head) : fxc.createLinearGradient(tail,q.c,head,q.c);
+    g.addColorStop(0,'rgba(11,28,32,0)'); g.addColorStop(1,`rgba(11,28,32,${q.a})`);
+    fxc.strokeStyle = g; fxc.lineWidth = 1.2; fxc.beginPath();
+    if (q.v) { fxc.moveTo(q.c,tail); fxc.lineTo(q.c,head); } else { fxc.moveTo(tail,q.c); fxc.lineTo(head,q.c); }
+    fxc.stroke();
+    fxc.fillStyle = `rgba(11,28,32,${q.a+.15})`; if (q.v) fxc.fillRect(q.c-1,head-1,2,2); else fxc.fillRect(head-1,q.c-1,2,2);
+    const end = q.v ? 1030 : 1920; if ((q.dir>0 && tail > end) || (q.dir<0 && tail < (q.v?46:0))) parts.splice(i,1);
+  }
+  // a slow marker orbiting the construction circle
+  orbitA += dt*.18;
+  const ox = 1240 + Math.cos(orbitA)*320, oy = 500 + Math.sin(orbitA)*320;
+  fxc.strokeStyle = 'rgba(11,28,32,.28)'; fxc.lineWidth = 1; fxc.beginPath(); fxc.arc(1240,500,320,orbitA-.35,orbitA); fxc.stroke();
+  fxc.fillStyle = 'rgba(11,28,32,.55)'; fxc.fillRect(ox-1.5,oy-1.5,3,3);
+}
+
+// ---------- soft ink cursor trail ----------
+const mouse = {x:-999,y:-999,t:0}, fol = {x:-999,y:-999}, pts = [];
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); if (fol.x < -900) { fol.x = mouse.x; fol.y = mouse.y; } });
+function drawTrail(now){
+  trc.clearRect(0,0,innerWidth,innerHeight);
+  if (fol.x < -900) return;
+  fol.x += (mouse.x - fol.x)*.22; fol.y += (mouse.y - fol.y)*.22;
+  pts.push({x:fol.x,y:fol.y}); if (pts.length > 26) pts.shift();
+  const idle = Math.min(1, Math.max(0, (now - mouse.t - 400)/900)), fade = 1 - idle;
+  if (fade <= 0) return;
+  for (let i = 0; i < pts.length; i++) {
+    const k = pts.length > 1 ? i/(pts.length-1) : 1, r = 10 + 26*(1-k*.45), a = (.015 + .07*k)*fade;
+    const g = trc.createRadialGradient(pts[i].x,pts[i].y,0,pts[i].x,pts[i].y,r);
+    g.addColorStop(0,`rgba(16,55,64,${a})`); g.addColorStop(1,'rgba(100,140,147,0)');
+    trc.fillStyle = g; trc.beginPath(); trc.arc(pts[i].x,pts[i].y,r,0,Math.PI*2); trc.fill();
+  }
+}
+
+// ---------- local clock (visitor's own time) ----------
+{
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || 'local');
+  const city = tz.split('/').pop().replace(/_/g,' ').toLowerCase();
+  const p2 = n => String(n).padStart(2,'0');
+  const hm = $('#hm'), ss = $('#ss'), sub = $('#clocksub');
+  const tick = () => {
+    const d = new Date();
+    hm.textContent = p2(d.getHours()) + ':' + p2(d.getMinutes()); ss.textContent = p2(d.getSeconds());
+    $('#mhm').textContent = hm.textContent; $('#mss').textContent = ss.textContent; $('#mcity').textContent = `local time · ${city}`;
+    const off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '−', oh = p2(Math.floor(Math.abs(off)/60)), om = p2(Math.abs(off)%60);
+    const start = new Date(d.getFullYear(),0,0), day = Math.floor((d - start)/864e5), leap = new Date(d.getFullYear(),1,29).getMonth() === 1;
+    const wd = d.toLocaleDateString('en',{weekday:'short'}).toLowerCase();
+    $('#msub').textContent = `utc${sign}${oh}:${om}  ·  ${wd} ${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()}  ·  day ${String(day).padStart(3,'0')} / ${leap?366:365}`;
+    sub.textContent = `local time [${city}]  ·  utc${sign}${oh}:${om}  ·  ${wd} ${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()}  ·  day ${String(day).padStart(3,'0')} / ${leap?366:365}`;
+    sub.style.left = (hm.offsetParent === hm.parentElement.parentElement ? 0 : 0) + (1030 + hm.offsetLeft + hm.offsetWidth/2) + 'px';
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+// ---------- loop ----------
+let last = performance.now();
+function loop(now){ requestAnimationFrame(loop); const dt = Math.min(.05,(now-last)/1000); last = now; try { drawFx(dt, now); } catch(e) {} try { drawTrail(now); } catch(e) {} }
+
+// ---------- intro: logo forms, glides to the corner, page builds ----------
+async function intro(){
+  // phone: the shared phone frame (paper, ink, grid, particles) holds the home content
+  if (window.M) M.mount({label:'', home:'#', build(main){ main.appendChild($('.mbody')); const l = document.querySelector('#m .m-logo'); if (l) { l.style.opacity = 0; l.style.transition = 'opacity .4s'; } }});
+  const mLogo = () => document.querySelector('#m .m-logo');
+  if (!skip && mLogo()) mLogo().style.viewTransitionName = 'none';
+  const ov = $('#intro'), isvg = ov.querySelector('svg'), target = innerWidth <= 760 ? (mLogo() || $('#mlogo')) : $('#logo');
+  const start = () => { document.body.classList.add('ready'); $('#logo').style.opacity = 1; $('#logo').style.viewTransitionName = ''; if (mLogo()) { mLogo().style.opacity = 1; mLogo().style.viewTransitionName = ''; } $('#mlogo').style.opacity = 1; ov.remove(); seedLog(); setTimeout(async () => { await type($('#desc'), DESC, 22); feed(); }, reduce ? 0 : 1100); };
+  if (skip) return start();
+  const paths = [...isvg.querySelectorAll('path')];
+  const anims = paths.map((p,i) => p.animate([
+    {opacity:0, transform:`translate(${(i%2?1:-1)*(18+i*4)}px,${(i%3-1)*16}px) scale(.55,.2)`, filter:'blur(6px)'},
+    {opacity:1, transform:'none', filter:'blur(0)'}],
+    {duration:520, delay:i*45, easing:'cubic-bezier(.2,.8,.2,1)', fill:'both'}));
+  await Promise.all(anims.map(a => a.finished)); await sleep(120);
+  const a = isvg.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const k = b.width/a.width, dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+  document.body.classList.add('ready');
+  ov.animate([{background:'#ffffff'},{background:'rgba(255,255,255,0)'}],{duration:700,easing:'ease',fill:'forwards'});
+  await isvg.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:720,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}).finished;
+  start();
+}
+document.body.classList.remove('ready');
+requestAnimationFrame(loop);
+intro();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Public Google Calendar feeds, read through the site so they work on any address (no API key needed)
+/gcal/*  https://calendar.google.com/calendar/ical/:splat  200

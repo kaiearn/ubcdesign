@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources — DESUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1c20;--paper:#eef3f2;--font:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--paper);overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.page{position:relative;width:1920px;height:4758px;overflow:hidden;z-index:1}
+.a{position:absolute}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.orb.drift{animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-50px,40px) scale(1.06)}}
+#bggrid,#cons{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#cons path.l{fill:none;stroke:#0b1c20;stroke-opacity:.22}
+#cons .tk{stroke:#0b1c20;stroke-opacity:0;transition:stroke-opacity .8s}
+#cons .tk.in{stroke-opacity:.3}
+#cons rect.dot{fill:#0b1c20;fill-opacity:0;transition:fill-opacity .6s}
+#cons rect.dot.in{fill-opacity:.55}
+#cons circle{fill:#0b1c20;fill-opacity:.7}
+.hair{position:absolute;left:48px;width:1824px;height:1px;background:rgba(11,28,32,.35)}
+.sq{position:absolute;width:9px;height:9px;background:rgba(11,28,32,.6)}
+#logo{position:absolute;left:1528px;top:68px;width:344px}
+#logo svg{display:block;width:344px;height:auto}
+#logo path{fill:var(--ink)}
+.lbl{font-size:12px;opacity:.55}
+.mono{font-family:var(--mono)}
+.h-big{font-size:150px;font-weight:300;line-height:1;letter-spacing:-.01em;opacity:.92}
+.h-mid{font-size:48px;font-weight:300;line-height:1.1;opacity:.9}
+.body{font-size:15px;line-height:1.5;opacity:.75}
+.frost{position:absolute;inset:0;background:rgba(247,253,251,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.edge{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.mk{position:absolute;background:rgba(11,28,32,.45)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:18px;font-size:13px;background:rgba(247,253,251,.6);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.pill:hover{background:rgba(247,253,251,.9)}
+.pill.dark{background:var(--ink);color:#f7fdfb;border-color:var(--ink)}
+.pill.dark:hover{background:#103740}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* sticky section bar */
+#tabs{position:absolute;left:0;top:380px;width:1920px;display:flex;justify-content:center;gap:20px}
+#stick{position:fixed;left:50%;top:16px;z-index:4;display:flex;gap:10px;padding:8px;border-radius:26px;background:rgba(247,253,251,.55);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translate(-50%,-80px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#stick.on{transform:translate(-50%,0);opacity:1}
+#stick a{padding:7px 14px;border-radius:18px;font-size:12px;opacity:.7;transition:background .3s,color .3s,opacity .3s}
+#stick a:hover{opacity:1}
+#stick a.on{background:var(--ink);color:#f7fdfb;opacity:1}
+
+/* clubs */
+.club{position:absolute;top:760px;width:290px;height:360px;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+.club:hover,.club:focus-visible{transform:translateY(-8px);filter:drop-shadow(0 18px 28px rgba(11,28,32,.12))}
+.club:hover .frost{background:rgba(247,253,251,.8)}
+.tile{position:absolute;left:20px;top:20px;width:250px;height:150px;border-radius:14px;overflow:hidden}
+.tile .blob{position:absolute;width:180px;height:180px;top:-20px;border-radius:50%;filter:blur(30px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.club:hover .blob{transform:translate(24px,10px) scale(1.15)}
+.tile b{position:absolute;inset:0;display:grid;place-items:center;font:400 38px var(--mono);letter-spacing:-.01em}
+.tile i{position:absolute;left:10px;bottom:9px;font:normal 9px var(--mono);opacity:.6}
+.tile .gr{position:absolute;inset:0;opacity:.6;mix-blend-mode:multiply}
+
+/* map */
+#map svg .b{fill:none;stroke:#0b1c20;stroke-opacity:.55}
+#map svg .p{fill:none;stroke:#0b1c20;stroke-opacity:.3}
+#map svg .x{fill:none;stroke:#0b1c20;stroke-opacity:.2}
+#map svg .d{fill:none;stroke:#0b1c20;stroke-opacity:.35;stroke-dasharray:4 6}
+#map svg .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s cubic-bezier(.3,.6,.2,1)}
+#map.in svg .draw{stroke-dashoffset:0}
+#map svg text{font:10px var(--mono);fill:#0b1c20;fill-opacity:.8}
+#map svg text.bn{font:14px var(--font);fill-opacity:.85}
+#map svg .room{fill:#103740;fill-opacity:0;cursor:pointer;transition:fill-opacity .35s}
+#map svg .room:hover{fill-opacity:.05}
+#map svg .room.on{fill-opacity:.09}
+#map svg .room:focus{outline:none}
+#map svg .room:focus-visible{stroke:#0b1c20;stroke-opacity:.6}
+#pin{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#pin .ring{fill:none;stroke:#0b1c20;stroke-opacity:.3;stroke-dasharray:4 5;transform-origin:0 0;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#leader{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#leader path{fill:none;stroke:#0b1c20;stroke-opacity:.3;stroke-dasharray:4 6}
+#detail .sw{transition:opacity .25s,filter .25s,transform .35s}
+#detail.swap .sw{opacity:0;filter:blur(3px);transform:translateY(4px)}
+.kv{display:flex;align-items:baseline;border-bottom:1px solid rgba(11,28,32,.18);padding:9px 0 8px}
+.kv span{width:96px;font-size:11px;opacity:.5;flex:none}
+.kv b{font-weight:400;font-size:14px;opacity:.85}
+
+/* table */
+.tbl{display:grid;grid-template-columns:220px 340px 440px 300px}
+.tbl>*{padding:13px 0 13px;border-bottom:1px solid rgba(11,28,32,.15);font-size:13px;opacity:.7;transition:opacity .3s,background .3s}
+.tbl .h{font:10px var(--mono);opacity:.5;padding:0 0 8px;border-bottom:1px solid rgba(11,28,32,.45)}
+.tbl .s{font-size:15px;opacity:.9}
+.tbl .r{cursor:pointer}
+.tbl .r.hl{background:rgba(247,253,251,.55)}
+
+/* shop hours */
+#week .bar{position:absolute;border-radius:8px;transform-origin:top;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .3s}
+#week.in .bar{transform:scaleY(1)}
+#week .bar:hover{filter:brightness(1.15)}
+#tip{position:absolute;pointer-events:none;padding:6px 10px;border-radius:10px;font-size:12px;background:rgba(247,253,251,.85);border:1px solid #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .2s;white-space:nowrap;z-index:3}
+.dotlive{width:8px;height:8px;border-radius:50%;background:#648c93;box-shadow:0 0 0 0 rgba(100,140,147,.5);animation:pulse 2.4s ease-out infinite}
+.dotlive.off{background:rgba(11,28,32,.3);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(100,140,147,0)}100%{box-shadow:0 0 0 0 rgba(100,140,147,0)}}
+
+/* podcast */
+.ep{display:grid;grid-template-columns:62px 550px 530px 1fr 70px;align-items:center;height:64px;border-bottom:1px solid rgba(11,28,32,.2);position:relative;transition:background .3s}
+.ep:hover{background:rgba(247,253,251,.55)}
+.ep .t{font-size:18px;opacity:.85}
+.ep .g{font-size:13px;opacity:.6}
+.ep .w{font:12px var(--mono);opacity:.7;text-align:right;transition:opacity .3s,transform .3s}
+.ep:hover .w{opacity:1;transform:translateX(3px)}
+#thumb{position:absolute;left:30px;top:30px;width:336px;height:189px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#103740,#0b1c20);display:block}
+#thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#thumb .blob{position:absolute;left:120px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(100,140,147,.85),rgba(100,140,147,0) 70%);filter:blur(20px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#thumb:hover .blob{transform:translate(-40px,20px) scale(1.2)}
+#thumb .play{position:absolute;left:141px;top:67px;width:54px;height:54px;border-radius:50%;background:rgba(247,253,251,.22);border:1px solid rgba(247,253,251,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+#thumb:hover .play{transform:scale(1.1);background:rgba(247,253,251,.35)}
+#thumb .play::after{content:"";margin-left:4px;border-left:15px solid #f7fdfb;border-top:9px solid transparent;border-bottom:9px solid transparent}
+#thumb small{position:absolute;bottom:10px;font:9px var(--mono);color:rgba(247,253,251,.65)}
+
+#fx,#trail{position:fixed;inset:0;pointer-events:none}
+#cross{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.xorb{position:absolute;border-radius:50%;filter:blur(30px);will-change:transform}
+#fx{z-index:0}#trail{z-index:5}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.5}
+
+@media (max-width:760px){
+  .page{width:auto;height:auto;zoom:1!important;padding:0 20px 40px}
+  .a:not(.club *):not(#week *):not(.club):not(#week):not(#latest):not(#detail):not(#map){position:static!important;width:auto!important;height:auto!important;transform:none!important}
+  #latest>.frost,#latest>.edge,#detail>.frost,#detail>.edge{position:absolute!important}
+  .club .edge{width:100%;height:100%}
+  #bggrid,#cons,#leader,.orb.drift,.hair,.sq,.mk,#pinnote{display:none!important}
+  #map{display:none!important}
+  #stick{top:auto;bottom:14px;max-width:calc(100vw - 24px);gap:4px;padding:5px;transform:translate(-50%,80px)}
+  #stick.on{transform:translate(-50%,0)}
+  #stick a{padding:7px 10px;font-size:11px;white-space:nowrap}
+  #logo{position:static;display:block;width:140px;margin:24px 0 0 auto}#logo svg{width:140px}
+  .h-big{font-size:72px;margin-top:30px;text-align:left!important}.h-mid{font-size:30px}
+  #tabs{flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:20px}
+  .sec{margin-top:80px}
+  .center{text-align:left!important}
+  #clubgrid{display:grid;gap:18px;margin-top:24px}
+  .club{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:340px!important}
+  #detail{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin-top:20px;padding:22px 22px 18px}
+  #detail .in{position:static!important}
+  .tbl{grid-template-columns:1fr 1fr;margin-top:24px}
+  .tbl>.c3,.tbl>.c4{font-size:12px}
+  .tbl .h.c3,.tbl .h.c4{display:none}
+  #shophead{display:block!important;margin-top:50px}
+  #openpill{margin-top:12px}
+  #weekwrap{overflow-x:auto;margin-top:16px}
+  #making>div.a{flex-wrap:wrap;margin-top:16px}
+  #legend{margin-top:10px}
+  #week{position:relative!important;left:0!important;top:0!important;width:1300px!important;height:470px!important;zoom:.6}
+  #legend{flex-wrap:wrap;gap:10px 24px!important}
+  #latest{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin-top:24px;padding:20px}
+  #thumb{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:16/9}
+  #latest .in{position:static!important;margin-top:16px}
+  #latest .pill{position:static!important;margin-top:14px}
+  .ep{grid-template-columns:34px 1fr 70px;height:auto;padding:14px 0}
+  .ep .g,.ep .len{display:none}
+  .foot{margin-top:60px}
+}
+</style>
+<!-- page transitions: native cross-page fade where supported, scripted fade elsewhere -->
+<style id="page-transitions">
+@view-transition{navigation:auto}
+/* one shared logo spot on every page: same size + place regardless of how the page scales */
+@media (min-width:761px){
+  #logo.site-logo{position:absolute!important;left:calc(100vw*1570/1920)!important;top:calc(100vw*85/1920)!important;right:auto!important;
+    width:calc(100vw*304/1920)!important;height:auto!important;margin:0!important;transform:none!important;z-index:60}
+  #logo.site-logo svg{display:block;width:100%!important;height:auto!important}
+}
+
+#logo{view-transition-name:desus-logo}
+/* plain cross-dissolve: the old page stays solid underneath while the new one fades in on top, so nothing dips or flashes */
+::view-transition-group(root){animation-duration:.7s}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:vt-hold .7s linear both}
+::view-transition-new(root){animation:vt-in .7s cubic-bezier(.33,0,.2,1) both}
+::view-transition-group(desus-logo){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+::view-transition-old(desus-logo),::view-transition-new(desus-logo){animation-duration:.7s}
+@keyframes vt-hold{from{opacity:1}to{opacity:1}}
+@keyframes vt-in{from{opacity:0}to{opacity:1}}
+html.vt-fallback body{animation:vt-in .6s cubic-bezier(.33,0,.2,1) both}
+html.vt-leaving body{opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}html.vt-fallback body{animation:none}html.vt-leaving body{transition:none}}
+</style>
+<script>
+(() => {
+  if ('onpagereveal' in window) return;            // browser does the cross-page fade itself
+  const html = document.documentElement; html.classList.add('vt-fallback');
+  addEventListener('pageshow', e => { if (e.persisted) html.classList.remove('vt-leaving'); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault(); html.classList.add('vt-leaving');
+    setTimeout(() => { location.href = u.href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+  });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const l = document.getElementById('logo'); if (!l) return;
+  const home = document.createComment('logo'); l.before(home);
+  const place = () => { const d = innerWidth > 760;
+    if (d && l.parentElement !== document.body) { document.body.appendChild(l); l.classList.add('site-logo'); }
+    else if (!d && l.parentElement === document.body) { home.after(l); l.classList.remove('site-logo'); } };
+  place(); addEventListener('resize', place);
+});
+</script>
+<script src="../ical.js"></script>
+<link rel="stylesheet" href="../m.css">
+<script src="../m.js"></script>
+</head>
+<body>
+
+<div class="page" id="page">
+  <div class="orb drift" style="left:1210px;top:-90px;width:700px;height:700px;background:radial-gradient(circle,rgba(11,28,32,.75) 0,rgba(16,55,64,.6) 40%,rgba(100,140,147,.3) 70%,rgba(183,208,213,0) 100%)"></div>
+  <div class="orb drift" style="left:0;top:-140px;width:520px;height:520px;animation-duration:36s;background:radial-gradient(circle,rgba(100,140,147,.4) 0,rgba(183,208,213,.25) 60%,rgba(183,208,213,0) 100%)"></div>
+  <div id="orbs"></div>
+  <svg id="bggrid" aria-hidden="true"></svg>
+  <svg id="cons" aria-hidden="true"></svg>
+
+  <div class="hair" style="top:46px"></div><div class="sq" style="left:44px;top:42px"></div>
+  <a id="logo" href="../" aria-label="DESUS home"><svg viewBox="40 99 307 49"></svg></a>
+
+  <h1 class="h-big a center" style="left:0;top:170px;width:1920px;text-align:center">resources</h1>
+  <nav id="tabs" class="a" aria-label="Sections"></nav>
+  <p class="lbl a center" style="left:0;top:428px;width:1920px;text-align:center;font-size:10px;opacity:.45">jump to a section  ·  sticks to the top while you scroll</p>
+
+  <!-- [01] clubs -->
+  <section id="clubs" class="sec">
+    <p class="lbl a center" style="left:0;top:560px;width:1920px;text-align:center">[01]  design clubs</p>
+    <h2 class="h-mid a center" style="left:0;top:584px;width:1920px;text-align:center">student-led clubs at sala</h2>
+    <p class="body a center" style="left:600px;top:656px;width:720px;text-align:center">Clubs that build community beyond the classroom — design competitions, workshops and conversations around equity, culture and sustainability.</p>
+    <div id="clubgrid"></div>
+    <p class="a" style="left:337px;top:1144px;font-size:10px;opacity:.45">each card links out to the club’s instagram or website</p>
+  </section>
+
+  <!-- [02] making + building -->
+  <section id="making" class="sec">
+    <p class="lbl a" style="left:310px;top:1420px">[02]  making + building</p>
+    <h2 class="h-mid a" style="left:310px;top:1444px">shops, labs + studios</h2>
+    <p class="body a" style="left:310px;top:1516px;width:560px">SALA’s woodworking shop has the tools to make anything from small models to full-size building components. Staff train students in the safe use of tools and machines for their projects.</p>
+    <div class="a" style="left:310px;top:1610px;display:flex;align-items:center;gap:16px">
+      <a class="pill dark" href="https://booking.sala.ubc.ca/" target="_blank" rel="noopener">shop hours + booking  ↗</a>
+      <span class="mono" style="font-size:10px;opacity:.5">booking needs a ubc network or vpn + cwl</span>
+    </div>
+
+    <div id="detail" class="a" style="left:1290px;top:1390px;width:320px;height:300px" aria-live="polite">
+      <span class="frost" style="background:rgba(247,253,251,.78);clip-path:path('M20 0H290L320 30V280Q320 300 300 300H20Q0 300 0 280V20Q0 0 20 0Z')"></span>
+      <svg class="edge" width="320" height="300" viewBox="0 0 320 300" fill="none" aria-hidden="true"><path d="M20 .5H290L319.5 30V280Q319.5 299.5 300 299.5H20Q.5 299.5 .5 280V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+      <div class="in a" style="left:24px;top:22px;width:272px">
+        <div class="sw">
+          <p class="mono" id="dPath" style="font-size:10px;opacity:.5"></p>
+          <p id="dName" style="font-size:28px;font-weight:300;opacity:.92;margin-top:6px"></p>
+          <p id="dSub" style="font-size:12px;opacity:.6;margin-top:6px"></p>
+          <div id="dKV" style="margin-top:14px"></div>
+        </div>
+      </div>
+      <p id="pinnote" class="a" style="left:24px;top:272px;font-size:10px;opacity:.45">click a room on the map to see its details</p>
+    </div>
+
+    <div id="map" class="a" style="left:310px;top:1700px;width:1300px;height:720px">
+      <span class="frost" style="background:rgba(247,253,251,.45);clip-path:path('M20 0H1250L1300 50V700Q1300 720 1280 720H20Q0 720 0 700V20Q0 0 20 0Z')"></span>
+      <svg class="edge" width="1300" height="720" viewBox="0 0 1300 720" fill="none" aria-hidden="true"><path d="M20 .5H1250L1299.5 50V700Q1299.5 719.5 1280 719.5H20Q.5 719.5 .5 700V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+      <svg id="mapsvg" class="a" style="left:0;top:0" width="1300" height="720" viewBox="0 0 1300 720" fill="none" role="group" aria-label="Map of shops and labs"></svg>
+    </div>
+    <svg id="leader" aria-hidden="true" width="1920" height="4758"><path d=""/></svg>
+
+    <div id="table" class="tbl a" style="left:310px;top:2480px;width:1300px"></div>
+
+    <div id="shophead" class="a" style="left:310px;top:2978px;width:1300px;height:80px">
+      <h3 class="a" style="left:0;top:0;font-size:34px;font-weight:300;opacity:.9">shop hours this week</h3>
+      <p class="mono a" id="sync" style="left:0;top:50px;font-size:11px;opacity:.55"></p>
+      <p id="openpill" class="pill a" style="right:0;top:8px"><span class="dotlive" id="livedot"></span><span id="opentext"></span></p>
+    </div>
+    <div id="weekwrap">
+      <div id="week" class="a" style="left:310px;top:3078px;width:1300px;height:470px">
+        <span class="frost" style="background:rgba(247,253,251,.5);clip-path:path('M20 0H1254L1300 46V450Q1300 470 1280 470H20Q0 470 0 450V20Q0 0 20 0Z')"></span>
+        <svg class="edge" width="1300" height="470" viewBox="0 0 1300 470" fill="none" aria-hidden="true"><path d="M20 .5H1254L1299.5 46V450Q1299.5 469.5 1280 469.5H20Q.5 469.5 .5 450V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+        <div id="weekin" class="a" style="inset:0"></div>
+        <div id="tip"></div>
+      </div>
+    </div>
+    <div id="legend" class="a" style="left:310px;top:3574px;width:1300px;display:flex;align-items:center;gap:40px;font-size:13px"></div>
+    <p class="mono a" id="hoursnote" style="left:310px;top:3606px;font-size:10px;opacity:.45"></p>
+  </section>
+
+  <!-- [03] podcast -->
+  <section id="podcast" class="sec">
+    <p class="lbl a" style="left:310px;top:3880px">[03]  beyond bdes podcast</p>
+    <h2 class="h-mid a" style="left:310px;top:3904px">beyond bdes</h2>
+    <p class="body a" style="left:310px;top:3976px;width:560px">Over the past 20+ years, graduates of the undergraduate programs have gone on to pursue professional degrees at design schools worldwide. This series invites them back to share their experience of the program and how they used their SALA degree on the way to a master’s.</p>
+
+    <div id="latest" class="a reveal" style="left:950px;top:3890px;width:660px;height:250px">
+      <span class="frost" style="background:rgba(247,253,251,.6);clip-path:path('M20 0H620L660 40V230Q660 250 640 250H20Q0 250 0 230V20Q0 0 20 0Z')"></span>
+      <svg class="edge" width="660" height="250" viewBox="0 0 660 250" fill="none" aria-hidden="true"><path d="M20 .5H620L659.5 40V230Q659.5 249.5 640 249.5H20Q.5 249.5 .5 230V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+      <a id="thumb" target="_blank" rel="noopener"></a>
+      <div class="in a" style="left:390px;top:34px;width:240px">
+        <p class="mono" style="font-size:10px;opacity:.5">&gt; latest episode</p>
+        <p id="lTitle" style="font-size:20px;font-weight:300;opacity:.9;margin-top:8px;line-height:1.25"></p>
+        <p id="lGuest" style="font-size:12px;opacity:.6;margin-top:10px;line-height:1.45"></p>
+      </div>
+      <a id="lWatch" class="pill dark a" style="left:390px;bottom:30px" target="_blank" rel="noopener">watch on youtube  ↗</a>
+    </div>
+    <a id="allEps" class="a" style="right:310px;top:4156px;font-size:12px;opacity:.75" target="_blank" rel="noopener">all episodes on youtube  ↗</a>
+    <div id="eps" class="a" style="left:310px;top:4200px;width:1300px;border-top:1px solid rgba(11,28,32,.45)"></div>
+  </section>
+
+  <div class="hair" style="top:4708px"></div><div class="sq" style="left:1867px;top:4704px"></div>
+  <p class="a foot" style="left:48px;top:4720px;font-size:11px;opacity:.55">©design undergraduate society 2027<span class="kcredit" style="margin-left:20px;opacity:.8">· design by kai earn</span></p>
+  <p class="a" style="left:1780px;top:4720px;font-size:11px;opacity:.55">ver 2027.1</p>
+</div>
+
+<nav id="stick" aria-label="Sections (pinned)"></nav>
+<div id="cross" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s);
+const el = (p,tag,a={}) => { const n = document.createElementNS(NS,tag); for (const k in a) n.setAttribute(k,a[k]); p.appendChild(n); return n; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGE_H = 4758;
+
+// =====================================================================
+// CONTENT — everything below would come from the CMS
+// =====================================================================
+const CLUBS = [
+  {abbr:'NOMAS', name:'national organization of minority architecture students', kind:'instagram', handle:'@ubcnomas', url:'https://www.instagram.com/ubcnomas/', dark:true},
+  {abbr:'FaFa', name:'for a feminist architecture', kind:'website', handle:'forafeministarchitecture.com', url:'https://www.forafeministarchitecture.com/', dark:false},
+  {abbr:'Axon Arch', name:'design competitions and collaborative work', kind:'instagram', handle:'@ubc_axonarch', url:'https://www.instagram.com/ubc_axonarch/', dark:true},
+  {abbr:'ILANDS', name:'indigenous landscape + architecture network of design students', kind:'website', handle:'ilands.ca', url:'https://www.ilands.ca/', dark:false}];
+
+// Rooms on the map. rect = [x, y, w, h] inside the 1300 × 720 map.
+const BUILDINGS = [
+  {name:'lasserre', rect:[90,110,420,300], walls:'M90 250H510M260 110V250'},
+  {name:'macmillan', rect:[600,90,300,220], walls:''},
+  {name:'landscape annex', rect:[600,420,240,190], walls:''},
+  {name:'digital design studio · chbe', rect:[940,300,300,280], walls:'M940 440H1240M1090 300V440'}];
+const ROOMS = [
+  {id:'l-shop', bld:'lasserre', name:'workshop', code:'rm 2', label:'rm 2\nworkshop', rect:[90,110,170,140], what:'power tools + machinery', access:'see workshop hours', kv:[['hours','see shop hours below'],['training','staff train you on each tool'],['contact','workshop@sala.ubc.ca']]},
+  {id:'l-asm', bld:'lasserre', name:'assembly space', code:'rm 4', label:'rm 4\nassembly', rect:[260,110,250,140], what:'benches, power, some machines', access:'open 24/7', kv:[['hours','open 24/7'],['what’s there','benches, power, some machines'],['access','sala students']]},
+  {id:'l-3d', bld:'lasserre', name:'3d printers', code:'', label:'3d printers', rect:[90,250,420,160], what:'3d printers', access:'studio access', kv:[['what’s there','3d printers'],['access','studio access'],['help','digifab@sala.ubc.ca']]},
+  {id:'m-3d', bld:'macmillan', name:'3d print + plot', code:'', label:'3d printers\nplotters', rect:[600,90,300,220], what:'3d printers + plotters', access:'studio access', kv:[['what’s there','3d printers + plotters'],['access','studio access'],['plotting help','read@sala.ubc.ca']]},
+  {id:'a-shop', bld:'landscape annex', name:'workshop', code:'', label:'workshop\nhand tools', rect:[600,420,240,190], what:'hand tools + assembly space', access:'via north studio', kv:[['what’s there','hand tools + assembly space'],['where','ground floor'],['access','through the north first-floor studio']]},
+  {id:'d-wood', bld:'dds · chbe', name:'wood shop', code:'', label:'wood shop\ncnc routers\nrobot arm', rect:[940,300,150,140], what:'cnc routers, robot arm, power tools', access:'swipe card · training', kv:[['access','swipe card'],['training','required per machine'],['what’s there','cnc routers, robot arm']]},
+  {id:'d-laser', bld:'dds · chbe', name:'laser + cnc', code:'', label:'laser + cnc', rect:[1090,300,150,140], what:'laser cutters + cnc', access:'swipe card · book a slot', kv:[['access','swipe card'],['training','required per machine'],['booking','book a slot online']]},
+  {id:'d-asm', bld:'dds · chbe', name:'assembly', code:'', label:'assembly · 24h\n3d printers + storage', rect:[940,440,300,140], what:'3d printers, project storage, hand tools', access:'open 24/7', kv:[['hours','open 24/7'],['what’s there','3d printers, storage, hand tools'],['access','swipe card']]}];
+const DEFAULT_ROOM = 'd-laser';
+
+// Shop hours. Fill in the public Google Calendar IDs + an API key once hosted;
+// until then the chart shows sample hours.
+const SHOP_GCAL = { apiKey: 'AIzaSyAMIfkiA4643Xx1mp8iV3-vNzTxpBKgt5g' };
+const SHOPS = [
+  {key:'lasserre', name:'lasserre workshop', short:'lasserre workshop', color:'#103740', calendarId:'lbr33mpp48kmj7t0tb3ekf3030@group.calendar.google.com'},
+  {key:'dds', name:'digital design studio · chbe', short:'dds', color:'#648c93', calendarId:'salaworkshop@gmail.com'}];
+function sampleHours(shop, wd){ // wd: 0=mon … 6=sun → [[startHour, endHour], …]
+  if (wd > 4) return [];
+  if (shop === 'lasserre') return wd === 4 ? [[9,12],[13,16]] : [[9,12],[13,18]];
+  return wd === 2 ? [[10,20]] : wd === 4 ? [[10,15]] : [[10,17]];
+}
+
+// Podcast: each episode just needs its YouTube link.
+const PODCAST_CHANNEL = 'https://www.youtube.com/@UBCSALA/search?query=Beyond%20BDes';   // e.g. the channel or playlist link
+const EPISODES = [   // oldest first; the last one is shown as the latest
+  {title:'miucci yung', guest:'beyond bdes', school:'', length:'', youtube:'https://www.youtube.com/watch?v=JH0Nu_cz8z0'},
+  {title:'vivan kong', guest:'beyond bdes', school:'', length:'', youtube:'https://www.youtube.com/watch?v=r5vHCVxPbMo'},
+  {title:'maryam abdal', guest:'beyond bdes', school:'', length:'', youtube:'https://www.youtube.com/watch?v=PWHx3XjDuDI'},
+  {title:'natalie au', guest:'beyond bdes', school:'', length:'', youtube:'https://www.youtube.com/watch?v=kmEEWBgd-ts'}];
+
+// =====================================================================
+const LOGO = ["M41.9037 100.995C46.0556 100.94 50.4954 101 54.6083 101.025C62.6165 101.131 71.6521 100.189 77.9361 106.271C80.8062 109.049 83.5785 112.366 84.7509 116.281C87.1094 124.156 84.8074 132.488 79.3184 138.405C72.3516 145.281 65.6338 144.581 56.813 144.565L41.7848 144.527C41.5726 130.294 41.8326 115.289 41.9037 100.995Z","M140.982 101.693L147.859 101.67L147.734 117.62C136.466 117.871 123.626 117.517 112.236 117.482L104.839 117.468C104.83 112.318 104.856 107.167 104.914 102.016C116.937 102.03 128.96 101.923 140.982 101.693Z","M104.845 129.163L147.679 129.748C147.671 134.928 147.614 140.107 147.509 145.286L119.729 145.045C114.955 145.002 109.454 145.078 104.743 144.774C104.741 139.702 104.642 134.198 104.845 129.163Z","M184 102.325C191.727 101.196 212.512 103.212 211.393 114.158C211.151 116.523 211.38 119.335 211.382 121.752C207.48 120.745 201.288 120.121 197.2 119.606C189.245 118.524 176.062 117.201 168.949 113.05C168.15 112.523 167.077 111.192 167.068 110.245C167.009 103.922 179.75 102.737 184 102.325Z","M167.103 126.943C176.49 128.598 185.947 129.645 195.343 131.057C199.909 132.014 207.655 132.293 210.767 136.175C213.012 138.972 210.259 141.504 208.056 143.042C201.584 146.411 193.518 146.587 186.398 146.195C171.87 145.397 166.189 142.077 167.103 126.943Z","M234.272 103.086L261.229 103.277C266.715 103.303 273.906 103.137 279.226 103.786C279.616 108.154 279.298 114.483 279.385 119.051C279.481 124.133 279.383 129.635 279.305 134.734C279.25 138.153 278.125 140.192 275.575 142.398C269.199 146.679 257.314 146.323 249.937 145.83C245.284 145.324 239.057 144.18 235.94 140.432C233.076 136.988 234.289 131.089 234.067 126.921C234.11 125.704 234.016 124.418 234.069 123.21C234.341 116.748 233.582 109.48 234.272 103.086Z","M318.119 102.326C318.494 102.273 319.543 102.237 319.997 102.237C327.04 102.245 337.497 102.612 343.006 107.575C345.796 110.088 345.491 113.162 345.454 116.506C345.443 118.247 345.454 119.988 345.489 121.729C341.29 120.724 335.671 120.15 331.333 119.605C323.45 118.537 309.885 117.176 302.905 112.918C302.166 112.407 301.147 111.117 301.16 110.226C301.263 103.893 313.883 102.75 318.119 102.326Z","M301.276 126.928C310.446 128.616 319.844 129.608 329.06 130.994C333.054 131.595 342.505 132.765 344.917 136.109C345.5 136.935 345.726 137.961 345.545 138.956C345.175 141.06 343.827 141.894 342.232 142.998C336.5 146.25 328.102 146.453 321.703 146.243C316.341 146.068 308.099 145.328 304.301 141.198C300.735 137.317 301.066 131.784 301.276 126.928Z"];
+LOGO.forEach(d => el($('#logo svg'),'path',{d}));
+
+// ---------- grain texture (stationary) ----------
+const grainURL = (() => { const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d'), im = g.createImageData(180,180);
+  for (let i = 0; i < im.data.length; i += 4) { im.data[i]=11; im.data[i+1]=28; im.data[i+2]=32; im.data[i+3]=Math.random()*38; }
+  g.putImageData(im,0,0); return c.toDataURL(); })();
+$('#grain').style.backgroundImage = `url(${grainURL})`;
+
+// ---------- section tabs + pinned bar ----------
+const SECTIONS = [['clubs','design clubs'],['making','making + building'],['podcast','beyond bdes podcast']];
+$('#tabs').innerHTML = SECTIONS.map(([id,l],i) => `<a class="pill${i===0?' dark':''}" href="#${id}" data-id="${id}">[0${i+1}]  ${l}</a>`).join('');
+$('#stick').innerHTML = SECTIONS.map(([id,l],i) => `<a href="#${id}" data-id="${id}">[0${i+1}]  ${l}</a>`).join('');
+const TOPS = {clubs:450, making:1290, podcast:3770};
+document.querySelectorAll('#tabs a, #stick a').forEach(a => a.addEventListener('click', e => {
+  const id = a.dataset.id, t = document.getElementById(id); e.preventDefault();
+  if (innerWidth > 760) scrollTo({top: TOPS[id]*Z, behavior: reduce ? 'auto' : 'smooth'}); else t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+}));
+
+// ---------- marks: little construction ticks outside panel corners ----------
+function marks(x,y,w,h){ let s = ''; for (const [mx,my,sx,sy] of [[x,y,-1,-1],[x+w,y,1,-1],[x,y+h,-1,1],[x+w,y+h,1,1]])
+  s += `<span class="mk" style="left:${sx<0?mx-22:mx+8}px;top:${my}px;width:14px;height:1px"></span><span class="mk" style="left:${mx}px;top:${sy<0?my-22:my+8}px;width:1px;height:14px"></span>`; return s; }
+
+// ---------- clubs ----------
+{ const CW = 290, G = 28, X0 = 960 - (4*CW + 3*G)/2; let h = '';
+  CLUBS.forEach((c,i) => { const x = X0 + i*(CW+G), dk = c.dark;
+    h += `<a class="club a reveal" href="${esc(c.url)}" target="_blank" rel="noopener" style="left:${x}px;transition-delay:${i*.08}s">
+      <span class="frost" style="clip-path:path('M20 0H256L290 34V340Q290 360 270 360H20Q0 360 0 340V20Q0 0 20 0Z')"></span>
+      <svg class="edge" width="290" height="360" viewBox="0 0 290 360" fill="none" aria-hidden="true"><path d="M20 .5H256L289.5 34V340Q289.5 359.5 270 359.5H20Q.5 359.5 .5 340V20Q.5 .5 20 .5Z" stroke="#fff" stroke-opacity=".95"/></svg>
+      <span class="tile" style="background:linear-gradient(180deg,${dk?'#103740,#0b1c20':'#dfe8e8,#b7d0d5'});color:${dk?'#f7fdfb':'#0b1c20'}">
+        <span class="blob" style="left:${dk?'5px':'75px'};background:radial-gradient(circle,rgba(100,140,147,.8),rgba(100,140,147,0) 70%)"></span>
+        <span class="gr" style="background-image:url(${grainURL})"></span>
+        <b style="font-size:${c.abbr.length>5?30:38}px">${esc(c.abbr.toLowerCase())}</b><i>&gt; club.0${i+1}</i></span>
+      <span class="a" style="left:24px;top:194px;font-size:24px;font-weight:300;opacity:.92">${esc(c.abbr)}</span>
+      <span class="a" style="left:24px;top:230px;width:242px;font-size:12px;line-height:1.4;opacity:.65">${esc(c.name)}</span>
+      <span class="a" style="left:24px;top:296px;width:242px;height:1px;background:rgba(11,28,32,.18)"></span>
+      <span class="a mono" style="left:24px;top:310px;font-size:10px;opacity:.5">${esc(c.kind)}</span>
+      <span class="a" style="left:24px;top:326px;font-size:13px;opacity:.85">${esc(c.handle)}  ↗</span></a>` + `<span class="mkw">${marks(x,760,CW,360)}</span>`; });
+  $('#clubgrid').innerHTML = h; }
+
+// ---------- map ----------
+const ms = $('#mapsvg'); let mh = '';
+{ let P = '';
+  for (const b of BUILDINGS) { const [x,y,w,h] = b.rect; P += `M${x-30} ${y}H${x+w+30}M${x} ${y-30}V${y+h+30}M${x+w} ${y+h+30}V${y-20}`; }
+  mh += `<path class="x draw" d="${P}"/>`;
+  for (const b of BUILDINGS) { const [x,y,w,h] = b.rect; mh += `<rect class="b draw" x="${x}" y="${y}" width="${w}" height="${h}"/>`; if (b.walls) mh += `<path class="p draw" d="${b.walls}"/>`; if (b.dashed) mh += `<path class="p" d="${b.dashed}" stroke-dasharray="4 5"/>`;
+    mh += `<text class="bn" x="${x+8}" y="${y-12}">${esc(b.name)}</text>`; }
+  mh += `<path class="d" d="M510 260C560 260 560 200 600 200M720 310V420M840 520C890 520 900 480 940 480"/>`;
+  mh += `<path class="p" d="M60 660H1240M60 654V666M1240 654V666"/><text x="60" y="684" style="fill-opacity:.45">campus · not to scale</text>`;
+  for (const r of ROOMS) { const [x,y,w,h] = r.rect; r.label.split('\n').forEach((s,i) => mh += `<text x="${x+10}" y="${y+18+i*12}">${esc(s)}</text>`);
+    mh += `<rect class="room" data-id="${r.id}" x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" tabindex="0" role="button" aria-label="${esc(r.bld+', '+r.name)}"><title>${esc(r.bld+' · '+r.name)}</title></rect>`; }
+  mh += `<g id="pin"><circle class="ring" r="35"/><circle r="11" fill="#0b1c20" fill-opacity=".9"/></g>`;
+  ms.innerHTML = mh;
+  ms.querySelectorAll('.draw').forEach(p => { const l = p.getTotalLength ? p.getTotalLength() : 3000; p.style.setProperty('--len', Math.ceil(l)); });
+}
+$('#page').insertAdjacentHTML('beforeend', marks(310,1700,1300,720) + marks(310,3078,1300,470));
+
+// ---------- room detail + table ----------
+const tbl = $('#table');
+tbl.innerHTML = ['building','space','what’s there','access'].map((h,i) => `<p class="h c${i+1}">${h}</p>`).join('') +
+  ROOMS.map(r => [r.bld, r.code ? `${r.code} — ${r.name}` : r.name, r.what, r.access].map((c,i) => `<p class="r c${i+1}${i===1?' s':''}" data-id="${r.id}">${esc(c)}</p>`).join('')).join('');
+let current = null;
+function selectRoom(id, quiet){
+  const r = ROOMS.find(x => x.id === id); if (!r || current === id) return; current = id;
+  ms.querySelectorAll('.room').forEach(n => n.classList.toggle('on', n.dataset.id === id));
+  tbl.querySelectorAll('.r').forEach(n => n.classList.toggle('hl', n.dataset.id === id));
+  const [x,y,w,h] = r.rect, cx = x + w - 40, cy = y + h/2 + 10;
+  $('#pin').style.transform = `translate(${cx}px,${cy}px)`;
+  const fill = () => { $('#dPath').textContent = `> ${r.bld}${r.code ? ' / '+r.code : ''}`; $('#dName').textContent = r.name;
+    $('#dSub').textContent = `${r.bld === 'dds · chbe' ? 'digital design studio, chbe' : r.bld}`;
+    $('#dKV').innerHTML = r.kv.map(([k,v]) => `<p class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></p>`).join(''); };
+  if (quiet || reduce) fill(); else { $('#detail').classList.add('swap'); setTimeout(() => { fill(); $('#detail').classList.remove('swap'); }, 230); }
+  // dashed leader from the pin up to the panel
+  const px = 310 + cx, py = 1700 + cy - 36, pb = 1690, mid = 1726, ax = Math.min(1590, Math.max(1310, px));
+  const d = Math.abs(ax - px) < 2 ? `M${px} ${py}V${pb}` : `M${px} ${py}V${mid}H${ax}V${pb}`;
+  const lp = $('#leader path'); lp.setAttribute('d', d);
+  if (!reduce && !quiet) { const L = lp.getTotalLength(); lp.animate([{strokeDashoffset: L, strokeDasharray:`4 6`, opacity:0},{strokeDashoffset:0, opacity:1}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+}
+ms.addEventListener('click', e => { const t = e.target.closest('.room'); if (t) selectRoom(t.dataset.id); });
+ms.addEventListener('keydown', e => { const t = e.target.closest('.room'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectRoom(t.dataset.id); } });
+tbl.addEventListener('click', e => { const t = e.target.closest('.r'); if (t) selectRoom(t.dataset.id); });
+selectRoom(DEFAULT_ROOM, true);
+
+// ---------- shop hours this week ----------
+const fmtH = h => { const hh = Math.floor(h), mm = Math.round((h-hh)*60), ap = hh >= 12 ? 'pm' : 'am', h12 = ((hh+11)%12)+1; return mm ? `${h12}:${String(mm).padStart(2,'0')} ${ap}` : `${h12} ${ap}`; };
+const today = new Date(), monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay()+6)%7));
+const days = [...Array(7)].map((_,i) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate()+i));
+const TODAY = (today.getDay()+6)%7;
+async function loadHours(){
+  const out = {};
+  for (const s of SHOPS) {
+    out[s.key] = days.map(() => []);
+    const toWeek = list => { const wk = days.map(() => []);
+      for (const [,a,b] of list) { if (a.length <= 10) continue; const st = new Date(a), en = new Date(b), di = Math.floor((new Date(st.getFullYear(), st.getMonth(), st.getDate()) - monday)/864e5);
+        if (di >= 0 && di < 7) wk[di].push([st.getHours()+st.getMinutes()/60, en.getHours()+en.getMinutes()/60]); }
+      return wk; };
+    if (window.ICAL && s.calendarId) {   // public feed through the site's /gcal/ proxy
+      try { out[s.key] = toWeek(await ICAL.events(s.calendarId, monday, new Date(monday.getFullYear(), monday.getMonth(), monday.getDate()+7))); s.live = true; continue; } catch(e) {}
+    }
+    if (s.calendarId && SHOP_GCAL.apiKey) {
+      try { const a = monday.toISOString(), b = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate()+7).toISOString();
+        const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(s.calendarId)}/events?key=${SHOP_GCAL.apiKey}&timeMin=${a}&timeMax=${b}&singleEvents=true&orderBy=startTime`);
+        if (!r.ok) throw 0;
+        const j = await r.json(); const wk = days.map(() => []);
+        for (const e of j.items || []) { if (!e.start.dateTime) continue; const st = new Date(e.start.dateTime), en = new Date(e.end.dateTime), di = Math.floor((st - monday)/864e5);
+          if (di >= 0 && di < 7) wk[di].push([st.getHours()+st.getMinutes()/60, en.getHours()+en.getMinutes()/60]); }
+        out[s.key] = wk; s.live = true; } catch(e) {}
+    }
+  }
+  return out;
+}
+const GX = 80, GY = 70, CW = (1300-80-30)/7, HH = 24, H0 = 8, H1 = 22, GH = (H1-H0)*HH, LW = 34, LG = 12;
+loadHours().then(hours => {
+  lastHours = hours; mHours(hours);
+  const live = SHOPS.some(s => s.live), d0 = days[0], d6 = days[6], mon = d => d.toLocaleDateString('en',{month:'short'}).toLowerCase();
+  $('#sync').textContent = `> ${live ? 'synced live' : 'couldn’t reach'} the lasserre workshop + dds calendars  ·  ${mon(d0)} ${d0.getDate()} — ${mon(d6)===mon(d0)?'':mon(d6)+' '}${d6.getDate()}`;
+  $('#hoursnote').textContent = live ? 'hover a block for times.' : 'the hours come straight from the shops’ google calendars — they’ll show here once the calendars load.';
+  let h = `<span class="a" style="left:${GX+TODAY*CW+4}px;top:24px;width:${CW-8}px;height:${GH+70}px;border-radius:12px;background:rgba(247,253,251,.65);border:1px solid rgba(255,255,255,.9)"></span>`;
+  days.forEach((d,i) => h += `<p class="a" style="left:${GX+i*CW}px;top:34px;width:${CW}px;text-align:center;font-size:13px;${i===TODAY?'font-weight:500;opacity:.95':'opacity:.7'}">${d.toLocaleDateString('en',{weekday:'short'}).toLowerCase()} ${d.getDate()}</p>`);
+  h += `<p class="mono a" style="left:${GX+TODAY*CW}px;top:${GY+GH+12}px;width:${CW}px;text-align:center;font-size:10px;opacity:.55">today</p>`;
+  let svg = `<svg class="a" style="left:0;top:0" width="1300" height="470" fill="none" aria-hidden="true">`;
+  for (let k = H0; k <= H1; k++) { const y = GY+(k-H0)*HH+.5; svg += `<path d="M${GX} ${y}H${1300-30}" stroke="#0b1c20" stroke-opacity="${k%2?.05:.12}"/>`; if (k%2 === 0) svg += `<text x="26" y="${y+3}" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0b1c20" fill-opacity=".45">${((k+11)%12)+1}${k>=12?'p':'a'}</text>`; }
+  for (let i = 0; i <= 7; i++) svg += `<path d="M${GX+i*CW+.5} ${GY-8}V${GY+GH+8}" stroke="#0b1c20" stroke-opacity=".12"/>`;
+  h += svg + '</svg>';
+  const LT = SHOPS.length*LW + (SHOPS.length-1)*LG;
+  days.forEach((d,i) => { let any = false;
+    SHOPS.forEach((s,k) => (hours[s.key][i]||[]).forEach(([a,b],n) => { any = true; a = Math.max(H0,a); b = Math.min(H1,b); if (b <= a) return;
+      h += `<span class="bar" data-tip="${esc(s.name)}  ·  ${fmtH(a)} — ${fmtH(b)}" style="left:${GX+i*CW+CW/2-LT/2+k*(LW+LG)}px;top:${GY+(a-H0)*HH+2}px;width:${LW}px;height:${(b-a)*HH-4}px;background:${s.color};opacity:.85;transition-delay:${(i*.06+k*.05+n*.03).toFixed(2)}s"></span>`; }));
+    if (!any) h += `<p class="mono a" style="left:${GX+i*CW}px;top:${GY+5*HH}px;width:${CW}px;text-align:center;font-size:11px;opacity:.4">closed</p>`; });
+  const nh = today.getHours()+today.getMinutes()/60;
+  if (nh >= H0 && nh <= H1) { const ny = GY+(nh-H0)*HH;
+    h += `<span class="a" style="left:${GX+TODAY*CW+6}px;top:${ny}px;width:${CW-12}px;height:1.5px;background:rgba(11,28,32,.8)"></span><span class="a" style="left:${GX+TODAY*CW+2}px;top:${ny-4}px;width:9px;height:9px;border-radius:50%;background:#0b1c20"></span><span class="mono a" style="left:${GX+TODAY*CW-40}px;top:${ny-7}px;font-size:10px;opacity:.7">${today.getHours()%12||12}:${String(today.getMinutes()).padStart(2,'0')}</span>`; }
+  $('#weekin').innerHTML = h;
+  if (innerWidth <= 760) $('#weekwrap').scrollLeft = Math.max(0, (GX+TODAY*CW-60)*.6);
+  $('#legend').innerHTML = SHOPS.map(s => `<span style="display:inline-flex;align-items:center;gap:8px;opacity:.75"><i style="width:12px;height:12px;border-radius:3px;background:${s.color};opacity:.85"></i>${esc(s.name)}</span>`).join('') + `<a href="https://booking.sala.ubc.ca/" target="_blank" rel="noopener" style="margin-left:auto;font-weight:500;opacity:.85">book a slot  ↗</a>`;
+  // open now
+  const open = SHOPS.map(s => ({s, b:(hours[s.key][TODAY]||[]).find(([a,b]) => nh >= a && nh < b)})).filter(o => o.b);
+  if (open.length) $('#opentext').textContent = 'open now  ·  ' + open.map(o => `${o.s.short} until ${fmtH(o.b[1])}`).join('  ·  ');
+  else { let next = null; for (let k = 0; k < 7 && !next; k++) { const di = TODAY + k; if (di > 6) break; for (const s of SHOPS) for (const [a] of hours[s.key][di]||[]) if ((k > 0 || a > nh) && (!next || di < next.di || (di === next.di && a < next.a))) next = {s, di, a}; }
+    $('#opentext').textContent = 'closed right now' + (next ? `  ·  next: ${next.s.short} ${next.di === TODAY ? 'today' : days[next.di].toLocaleDateString('en',{weekday:'short'}).toLowerCase()} ${fmtH(next.a)}` : '');
+  if (!live) { $('#opentext').textContent = 'hours unavailable right now'; $('#livedot').style.background = 'rgba(11,28,32,.3)'; }
+    $('#livedot').classList.add('off'); }
+  const tip = $('#tip'), wk = $('#week');
+  wk.addEventListener('pointerover', e => { const b = e.target.closest('.bar'); if (!b) return; tip.textContent = b.dataset.tip; tip.style.left = (parseFloat(b.style.left) + LW + 10) + 'px'; tip.style.top = b.style.top; tip.style.opacity = 1; });
+  wk.addEventListener('pointerout', e => { if (e.target.closest('.bar')) tip.style.opacity = 0; });
+});
+
+// ---------- podcast ----------
+const ytId = u => { const m = String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; };
+const link = u => u || '#podcast';
+{ const L = EPISODES[EPISODES.length-1], n = EPISODES.length, id = ytId(L.youtube);
+  $('#thumb').href = link(L.youtube); $('#lWatch').href = link(L.youtube); $('#allEps').href = link(PODCAST_CHANNEL);
+  $('#thumb').innerHTML = (id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">` : `<span class="blob"></span><small style="left:12px">&gt; thumbnail pulled from youtube</small>`) + `<span class="play" aria-hidden="true"></span><small style="right:12px;color:rgba(247,253,251,.85)">${esc(L.length)}</small>`;
+  $('#thumb').setAttribute('aria-label', `watch episode ${n} on youtube`);
+  $('#lTitle').textContent = `ep. ${String(n).padStart(2,'0')} — ${L.title}`; $('#lGuest').innerHTML = [L.guest, L.school].filter(Boolean).map(esc).join('<br>');
+  $('#eps').innerHTML = EPISODES.map((e,i) => `<a class="ep reveal" href="${esc(link(e.youtube))}" target="_blank" rel="noopener" style="transition-delay:${i*.06}s">
+    <span class="mono" style="font-size:12px;opacity:.5;padding-left:8px">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(e.title)}</span><span class="g">${[e.guest, e.school].filter(Boolean).map(esc).join('  ·  ')}</span><span class="mono len" style="font-size:12px;opacity:.55">${esc(e.length)}</span><span class="w">watch  ↗</span></a>`).join('');
+  if (EPISODES.every(e => !e.youtube)) $('#epnote').textContent = 'sample episodes — each one only needs its youtube link; the title, length and thumbnail can come from youtube.';
+  document.querySelectorAll('a[href="#podcast"]').forEach(a => { a.removeAttribute('target'); a.title = 'link coming soon'; });
+}
+
+// ---------- fit the 1920 design to the window ----------
+const page = $('#page'); let Z = 1;
+function fit(){ Z = innerWidth > 760 ? innerWidth/1920 : 1; page.style.zoom = innerWidth > 760 ? Z : ''; }
+addEventListener('resize', () => { fit(); sizeCanvases(); onScroll(); }); fit();
+
+// ---------- background grid + ink ----------
+{ const g = $('#bggrid'); g.setAttribute('width',1920); g.setAttribute('height',PAGE_H); const L = 48, C = 1824/12;
+  for (let i = 0; i <= 12; i++) el(g,'rect',{x:Math.round(L+i*C),y:46,width:1,height:PAGE_H-92,fill:'#0b1c20','fill-opacity':i%3===0?.07:.035});
+  for (let i = 0; i < 12; i++) { const t = el(g,'text',{x:Math.round(L+i*C)+6,y:64,'font-size':9,fill:'#0b1c20','fill-opacity':.3,'font-family':'IBM Plex Mono,monospace'}); t.textContent = String(i+1).padStart(2,'0'); }
+  const o = $('#orbs');
+  [[260,1100,560,'16,55,64',.45],[1560,1900,420,'16,55,64',.4],[960,3200,820,'11,28,32',.45],[300,3900,360,'16,55,64',.4],[1500,4400,520,'100,140,147',.35]].forEach(([x,y,d,c,a],i) => {
+    const e = document.createElement('div'); e.className = 'orb drift';
+    e.style.cssText = `left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;animation-duration:${28+i*4}s;background:radial-gradient(circle,rgba(${c},${a}) 0,rgba(100,140,147,${a*.45}) 60%,rgba(183,208,213,0) 100%)`;
+    o.appendChild(e); }); }
+
+// ---------- construction lines that draft as you scroll ----------
+const col = i => Math.round(48 + i*1824/12);
+const SEGS = [[48,540,1872,540],[col(2),540,col(2),1260],[col(1)-30,1220,col(11)+30,1220],[col(10),300,col(10),1220],[col(10),300,1872,300],
+  [48,1330,col(6),1330],[col(6),1330,col(6),1520],[col(9)-20,1640,col(9)-20,2440],[col(1),1470,col(1),2960],[col(1)-30,2440,col(5),2440],
+  [col(11),1560,col(11),2960],[col(3),2980,1872,2980],[48,3640,col(7),3640],[col(7),3000,col(7),3640],
+  [col(1),3780,col(1),4560],[col(2),3860,col(11)+30,3860],[col(11),3860,col(11),4560],[col(4),4580,1872,4580],[col(11),4120,1872,4120]];
+const cons = $('#cons'); cons.setAttribute('width',1920); cons.setAttribute('height',PAGE_H);
+const parts = SEGS.map(([x1,y1,x2,y2]) => { const n = el(cons,'path',{class:'l',d:`M${x1} ${y1}L${x2} ${y2}`}), len = Math.hypot(x2-x1,y2-y1);
+  n.style.strokeDasharray = len; n.style.strokeDashoffset = len;
+  let tk = ''; if (len >= 500) { const k = Math.floor(len/160); for (let j = 1; j < k; j++) { const t = j/k, x = x1+(x2-x1)*t, y = y1+(y2-y1)*t; tk += y1 === y2 ? `M${x} ${y-4}V${y+4}` : `M${x-4} ${y}H${x+4}`; } }
+  const ticks = tk ? el(cons,'path',{class:'tk',d:tk}) : null;
+  const dots = [[x1,y1],[x2,y2]].map(([x,y]) => el(cons,'rect',{class:'dot',x:x-2.5,y:y-2.5,width:5,height:5}));
+  return {n, len, seg:[x1,y1,x2,y2], y0:Math.min(y1,y2), y1:Math.max(y1,y2), p:0, ticks, dots, tip:el(cons,'circle',{r:2.5,cx:-99,cy:-99})}; });
+
+// ---------- scroll: draw lines, reveal, pinned tabs ----------
+const reveals = [...document.querySelectorAll('.reveal')], stick = $('#stick'), stickLinks = [...stick.querySelectorAll('a')], tabLinks = [...document.querySelectorAll('#tabs a')];
+let mapShown = false, weekShown = false;
+function onScroll(){
+  const pr = page.getBoundingClientRect(), z = pr.height/PAGE_H || 1, head = reduce ? 1e9 : (innerHeight*.75 - pr.top)/z;
+  for (const p of parts) { const t = Math.max(0, Math.min(1, (head - p.y0) / (Math.max(60, p.y1 - p.y0) + 60)));
+    if (t !== p.p) { p.p = t; p.n.style.strokeDashoffset = p.len*(1-t);
+      if (t > 0 && t < 1) { const [x1,y1,x2,y2] = p.seg, f = (head - p.y0)/(Math.max(60,p.y1-p.y0)+60); const pt = p.n.getPointAtLength(p.len*t); p.tip.setAttribute('cx',pt.x); p.tip.setAttribute('cy',pt.y); } else p.tip.setAttribute('cx',-99);
+      p.dots[0].classList.toggle('in', t > 0); p.dots[1].classList.toggle('in', t >= 1); if (p.ticks) p.ticks.classList.toggle('in', t >= 1); } }
+  for (const r of reveals) if (!r.classList.contains('in') && r.getBoundingClientRect().top < innerHeight*.9) r.classList.add('in');
+  if (!mapShown && $('#map').getBoundingClientRect().top < innerHeight*.8) { mapShown = true; $('#map').classList.add('in'); }
+  if (!weekShown && $('#week').getBoundingClientRect().top < innerHeight*.85) { weekShown = true; $('#week').classList.add('in'); }
+  const tabsBottom = $('#tabs').getBoundingClientRect().bottom; stick.classList.toggle('on', tabsBottom < 0 && innerWidth > 760);
+  let cur = 'clubs'; for (const [id] of SECTIONS) if ((pr.top + (TOPS[id]+200)*z) < innerHeight*.5) cur = id;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = 'podcast';
+  stickLinks.forEach(a => a.classList.toggle('on', a.dataset.id === cur)); tabLinks.forEach(a => a.classList.toggle('dark', a.dataset.id === cur));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// ---------- orbs that drift across the screen every so often ----------
+function crossOrb(){
+  if (reduce) return;
+  const d = 140 + Math.random()*160, ltr = Math.random() < .5, y = innerHeight*(.15 + Math.random()*.7), dur = 28 + Math.random()*16;
+  const o = document.createElement('div'); o.className = 'xorb';
+  o.style.cssText = `width:${d}px;height:${d}px;top:${y-d/2}px;left:${ltr ? -d : innerWidth}px;background:radial-gradient(circle,rgba(16,55,64,${.45+Math.random()*.2}) 0,rgba(100,140,147,.25) 55%,rgba(183,208,213,0) 100%)`;
+  $('#cross').appendChild(o);
+  const dx = (innerWidth + d) * (ltr ? 1 : -1), wave = (Math.random()-.5)*120;
+  o.animate([{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${wave}px)`},{transform:`translate(${dx}px,0)`}],{duration:dur*1000,easing:'linear'}).finished.then(() => o.remove());
+  setTimeout(crossOrb, 9000 + Math.random()*14000);
+}
+setTimeout(crossOrb, 2500);
+
+// ---------- particles on finished lines + soft ink cursor trail ----------
+const fx = $('#fx'), fxc = fx.getContext('2d'), tr = $('#trail'), trc = tr.getContext('2d');
+function sizeCanvases(){ const d = Math.min(devicePixelRatio||1,2); for (const [c,x] of [[fx,fxc],[tr,trc]]) { c.width = innerWidth*d; c.height = innerHeight*d; c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px'; x.setTransform(d,0,0,d,0,0); } }
+sizeCanvases();
+const streaks = []; let spawnAt = 0;
+function drawFx(dt, now){
+  fxc.clearRect(0,0,innerWidth,innerHeight);
+  if (innerWidth <= 760 || reduce) return;
+  const pr = page.getBoundingClientRect(), z = pr.height/PAGE_H;
+  if (now > spawnAt && streaks.length < 7) {
+    const ready = parts.filter(p => p.p >= 1 && p.len > 260 && (pr.top + p.y1*z) > -100 && (pr.top + p.y0*z) < innerHeight+100);
+    if (ready.length) { const p = ready[(Math.random()*ready.length)|0], dir = Math.random() < .5 ? 1 : -1;
+      streaks.push({p, t: dir > 0 ? 0 : 1, dir, sp: (380+Math.random()*720)/p.len, len: 40+Math.random()*110, a: .25+Math.random()*.25}); }
+    spawnAt = now + 350 + Math.random()*800;
+  }
+  for (let i = streaks.length-1; i >= 0; i--) {
+    const s = streaks[i], [x1,y1,x2,y2] = s.p.seg; s.t += s.dir*s.sp*dt;
+    const L = s.p.len, tt = s.t - s.dir*s.len/L;
+    if ((s.dir > 0 && tt > 1) || (s.dir < 0 && tt < 0)) { streaks.splice(i,1); continue; }
+    const cl = v => Math.max(0, Math.min(1, v)), h = cl(s.t), tl = cl(tt);
+    const hx = pr.left + (x1+(x2-x1)*h)*z, hy = pr.top + (y1+(y2-y1)*h)*z, tx = pr.left + (x1+(x2-x1)*tl)*z, ty = pr.top + (y1+(y2-y1)*tl)*z;
+    if (hy < -50 || hy > innerHeight+50) continue;
+    const g = fxc.createLinearGradient(tx,ty,hx,hy); g.addColorStop(0,'rgba(11,28,32,0)'); g.addColorStop(1,`rgba(11,28,32,${s.a})`);
+    fxc.strokeStyle = g; fxc.lineWidth = 1.2*Math.max(z,.6); fxc.beginPath(); fxc.moveTo(tx,ty); fxc.lineTo(hx,hy); fxc.stroke();
+    fxc.fillStyle = `rgba(11,28,32,${s.a+.15})`; fxc.fillRect(hx-1,hy-1,2,2);
+  }
+}
+const mouse = {x:-999,y:-999,t:0}, fol = {x:-999,y:-999}, pts = [];
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); if (fol.x < -900) { fol.x = mouse.x; fol.y = mouse.y; } });
+function drawTrail(now){
+  trc.clearRect(0,0,innerWidth,innerHeight); if (fol.x < -900 || reduce) return;
+  fol.x += (mouse.x-fol.x)*.22; fol.y += (mouse.y-fol.y)*.22; pts.push({x:fol.x,y:fol.y}); if (pts.length > 26) pts.shift();
+  const fade = 1 - Math.min(1, Math.max(0, (now - mouse.t - 400)/900)); if (fade <= 0) return;
+  for (let i = 0; i < pts.length; i++) { const k = pts.length > 1 ? i/(pts.length-1) : 1, r = 10 + 26*(1-k*.45), a = (.015+.07*k)*fade;
+    const g = trc.createRadialGradient(pts[i].x,pts[i].y,0,pts[i].x,pts[i].y,r); g.addColorStop(0,`rgba(16,55,64,${a})`); g.addColorStop(1,'rgba(100,140,147,0)');
+    trc.fillStyle = g; trc.beginPath(); trc.arc(pts[i].x,pts[i].y,r,0,Math.PI*2); trc.fill(); }
+}
+let last = performance.now();
+function loop(now){ requestAnimationFrame(loop); const dt = Math.min(.05,(now-last)/1000); last = now; try { drawFx(dt, now); } catch(e) {} try { drawTrail(now); } catch(e) {} }
+requestAnimationFrame(loop);
+
+// ---------- phone layout (≤760px): matches "MOBILE — RESOURCES" in Figma ----------
+let mHours = () => {}, lastHours = null;
+if (window.M) M.mount({label:'[resources]', home:'../', build(main, {esc, panel, sec, observe}){
+  const ytid = u => (String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
+  const eps = EPISODES.filter(e => e.youtube), latest = eps[eps.length-1], older = eps.slice(0,-1).reverse();
+  // map: same line drawing as desktop, scaled to the phone; tap a room to see it
+  const VB = [70, 80, 1190, 560];
+  let map = `<svg class="m-map" viewBox="${VB.join(' ')}" role="group" aria-label="campus map">`;
+  for (const b of BUILDINGS) { const [x,y,w,h] = b.rect; map += `<rect class="b" x="${x}" y="${y}" width="${w}" height="${h}"/>${b.walls ? `<path class="w" d="${b.walls}"/>` : ''}<text class="lb" x="${x+4}" y="${y+h+30}">${esc(b.name)}</text>`; }
+  for (const r of ROOMS) { const [x,y,w,h] = r.rect; map += `<rect class="rm" data-id="${r.id}" x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}" tabindex="0" aria-label="${esc(r.bld + ' ' + r.name)}"/><text data-for="${r.id}" x="${x+14}" y="${y+40}">${esc(r.code || r.name.split(' ')[0])}</text>`; }
+  map += `</svg>`;
+  main.innerHTML = `
+    <h1 class="m-title m-r" style="font-size:52px">resources</h1>
+    <nav class="m-chips" aria-label="Sections">${[['clubs','[01] clubs'],['making','[02] making + building'],['podcast','[03] podcast']].map(([id,l],i) => `<a class="m-chip${i?'':' on'}" href="#m-${id}" data-id="${id}">${l}</a>`).join('')}</nav>
+    ${sec('[01]  clubs', CLUBS.map(c => `<a class="m-club" href="${esc(c.url)}" target="_blank" rel="noopener">${panel(`<span class="top"><b>${esc(c.abbr)}</b><i aria-hidden="true">↗</i></span><p>${esc(c.name)}</p><small>${esc(c.handle)}</small>`, {cls: c.dark ? 'dark' : '', cut:14, tag:'span'})}</a>`).join(''), 'm-clubs')}
+    ${sec('[02]  making + building', `<p class="m-text" style="font-size:13px;line-height:19px;opacity:.8">Tap a building, then a room, to see what’s there and how to get in.</p>${map}
+      <div id="m-room" style="margin-top:12px"></div>
+      <a href="https://booking.sala.ubc.ca/" target="_blank" rel="noopener" style="display:block;margin-top:10px">${panel(`<span style="display:block;font-size:16px;font-weight:300">book a room  ↗</span><span class="m-sub" style="display:block;font-size:8px;margin-top:4px;opacity:.5">booking.sala.ubc.ca · ubc network or vpn + cwl</span>`, {cut:12, tag:'span', style:'padding:14px 18px'})}</a>`, 'm-making')}
+    ${sec('shop hours', panel(`<div class="m-hours" id="m-hours"><p class="m-sub" style="margin:0">loading the workshop calendars…</p></div>`, {cut:16}), 'm-shop')}
+    ${sec('[03]  podcast', latest ? `${panel(`<a href="${esc(latest.youtube)}" target="_blank" rel="noopener" class="m-thumb" style="background-image:url(https://i.ytimg.com/vi/${ytid(latest.youtube)}/hqdefault.jpg)" aria-label="watch ${esc(latest.title)}"></a>
+        <p class="m-sub" style="margin:0">latest  ·  ep ${String(eps.length).padStart(2,'0')}</p><p style="font-size:18px;font-weight:300;margin:6px 0 0">${esc(latest.title)}</p><p class="m-sub" style="margin-top:4px">${esc([latest.guest, latest.school].filter(Boolean).join(' · '))}</p>
+        <p style="margin:12px 0 0"><a class="m-pill dark" href="${esc(latest.youtube)}" target="_blank" rel="noopener">watch on youtube  ↗</a></p>`, {cut:14})}
+      ${older.map((e,i) => `<a class="m-ep" href="${esc(e.youtube)}" target="_blank" rel="noopener"><b>${esc(e.title)}</b><span>ep ${String(eps.length-1-i).padStart(2,'0')}</span><span aria-hidden="true">↗</span></a>`).join('')}
+      ${PODCAST_CHANNEL ? `<p style="margin:14px 0 0"><a class="m-pill glass" href="${esc(PODCAST_CHANNEL)}" target="_blank" rel="noopener">all episodes on youtube  ↗</a></p>` : ''}` : '<p class="m-text">episodes coming soon.</p>', 'm-podcast')}`;
+  // room detail
+  const roomBox = main.querySelector('#m-room');
+  const pick = id => { const r = ROOMS.find(x => x.id === id) || ROOMS[0];
+    main.querySelectorAll('.m-map .rm').forEach(n => n.classList.toggle('on', n.dataset.id === r.id));
+    main.querySelectorAll('.m-map text[data-for]').forEach(n => n.classList.toggle('on', n.dataset.for === r.id));
+    roomBox.innerHTML = panel(`<p class="m-sub" style="margin:0">${esc(r.bld)}${r.code ? '  ·  ' + esc(r.code) : ''}</p><p style="font-size:24px;font-weight:300;margin:6px 0 10px">${esc(r.name)}</p>${r.kv.map(([k,v]) => `<div class="m-kv" style="margin-top:6px"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}`, {ticks:true});
+    observe(roomBox); };
+  main.querySelectorAll('.m-map .rm').forEach(n => { n.addEventListener('click', () => pick(n.dataset.id)); n.addEventListener('keydown', e => { if (e.key === 'Enter') pick(n.dataset.id); }); });
+  pick(DEFAULT_ROOM);
+  // shop hours: open-now pill per shop + this week's bars (from the workshop calendars)
+  mHours = hours => {
+    const box = main.querySelector('#m-hours'), live = SHOPS.some(s => s.live), nh = new Date().getHours() + new Date().getMinutes()/60;
+    if (!live) { box.innerHTML = `<p class="m-text" style="font-size:13px">The workshop calendars couldn’t be reached right now.</p><p class="m-sub">hours come straight from the shops’ google calendars</p>`; return; }
+    const status = s => { const t = (hours[s.key][TODAY] || []).find(([a,b]) => nh >= a && nh < b); if (t) return [`open now · until ${fmtH(t[1])}`, true];
+      for (let k = 0; k < 7 - TODAY; k++) { const di = TODAY + k, nx = (hours[s.key][di] || []).find(([a]) => k || a > nh); if (nx) return [`opens ${k ? days[di].toLocaleDateString('en',{weekday:'short'}).toLowerCase() : 'today'} ${fmtH(nx[0])}`, false]; }
+      return ['closed this week', false]; };
+    const tot = (s, i) => (hours[s.key][i] || []).reduce((a,[x,y]) => a + Math.max(0, y-x), 0);
+    box.innerHTML = SHOPS.map(s => { const [t, o] = status(s); return `<div class="shop"><b>${esc(s.short)}</b><span class="m-st${o ? ' open' : ''}">${esc(t)}</span></div>`; }).join('')
+      + `<div class="m-bars">${days.map((d,i) => `<div class="${i === TODAY ? 'td' : ''}"><div class="pr">${SHOPS.map(s => `<i style="height:${Math.max(2, tot(s,i)*7)}px;background:${s.color};opacity:${tot(s,i) ? .85 : .15};transition-delay:${i*.05}s"></i>`).join('')}</div><span>${'mtwtfss'[i]}</span></div>`).join('')}</div>`
+      + `<div class="m-legend">${SHOPS.map(s => `<span><i style="background:${s.color}"></i>${esc(s.short)}</span>`).join('')}</div>`;
+  };
+  if (lastHours) mHours(lastHours);
+  // chips follow the scroll; tap to jump
+  const chips = [...main.querySelectorAll('.m-chip')], secs = chips.map(c => main.querySelector('#m-' + c.dataset.id));
+  chips.forEach((c,i) => c.addEventListener('click', e => { e.preventDefault(); scrollTo({top: secs[i].getBoundingClientRect().top + scrollY - 60, behavior: reduce ? 'auto' : 'smooth'}); }));
+  addEventListener('scroll', () => { if (!M.on()) return; let cur = 0; secs.forEach((x,i) => { if (x.getBoundingClientRect().top < innerHeight*.4) cur = i; }); chips.forEach((c,i) => c.classList.toggle('on', i === cur)); }, {passive:true});
+}});
+
+}
+</script>
+</body>
+</html>
