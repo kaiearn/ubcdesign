@@ -13,7 +13,7 @@ window.M = (() => {
   function frame(){
     root = document.createElement('div'); root.id = 'm';
     const logo = document.querySelector('#logo svg, #mlogo svg');
-    root.innerHTML = `<div class="m-bg" aria-hidden="true"><i class="m-orb o1"></i><i class="m-orb o2"></i><i class="m-orb o3"></i><i class="m-orb cross"></i></div>
+    root.innerHTML = `<div class="m-bg" aria-hidden="true"><div class="m-bgs"><i class="m-orb o1"></i><i class="m-orb o2"></i><i class="m-orb o3"></i><i class="m-orb cross"></i></div></div>
       <svg class="m-grid" aria-hidden="true"></svg><canvas class="m-fx" aria-hidden="true"></canvas>
       <header class="m-head">${opts.label ? `<span class="m-label">${esc(opts.label)}</span>` : ''}<a class="m-logo" href="${opts.home || '../'}" aria-label="DESUS home"></a></header>
       <main class="m-main"></main>

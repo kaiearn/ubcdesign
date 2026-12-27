@@ -194,10 +194,15 @@ html.mob #logo{view-transition-name:none!important}
 .m-foot{align-items:flex-end}.m-foot>span:last-child{white-space:nowrap}
 .m-foot .kcredit,.mfoot .kcredit{display:block;margin:6px 0 0!important;font-size:1em!important;opacity:.7!important}
 /* iPhone Safari draws the page under the status bar and the bottom toolbar: let the background run past both edges */
-.m-bg{top:-180px;bottom:-180px}
-.m-orb{margin-top:180px}
-html.mob,html.mob body{background:#e6eeed}
+html.mob,html.mob body{background:#eef3f2}
 /* edge-to-edge on iPhone (viewport-fit=cover): the background fills behind the status bar and toolbar,
    and the header steps down below the status bar */
 html.mob .m-head{margin-top:env(safe-area-inset-top,0px)}
 html.mob .m-foot{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+/* iPhone Safari cuts off anything pinned to the screen (position:fixed) at its status bar and toolbar,
+   but draws normal page content underneath them. So the background is part of the page (covers the whole
+   document) and the orbs sit in a sticky layer the full height of the screen, which still stays put while you scroll. */
+html.mob .m-bg{position:absolute;inset:0;overflow:clip}
+html.mob .m-bgs{position:sticky;top:0;left:0;width:100%;height:100vh;height:100lvh;overflow:clip}
+html.mob body{overflow:visible!important}  /* a scrolling body would stop the sticky background from sticking */
+html.mob{overflow-x:clip}

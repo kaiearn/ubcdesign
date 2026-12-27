@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     width:calc(100vw*304/1920)!important;height:auto!important;margin:0!important;transform:none!important;z-index:60}
   #logo.site-logo svg{display:block;width:100%!important;height:auto!important}
 }
-@media (max-width:760px){#logo.site-logo{position:absolute!important;left:calc(100vw - 160px)!important;top:20px!important;width:140px!important;margin:0!important;z-index:60}#logo.site-logo svg{display:block;width:100%!important;height:auto!important}}
+@media (max-width:760px){#logo.site-logo{position:absolute!important;left:calc(100vw - 160px)!important;top:calc(20px + env(safe-area-inset-top,0px))!important;width:140px!important;margin:0!important;z-index:60}#logo.site-logo svg{display:block;width:100%!important;height:auto!important}}
 
 #logo{view-transition-name:desus-logo}
 /* plain cross-dissolve: the old page stays solid underneath while the new one fades in on top, so nothing dips or flashes */
@@ -370,10 +370,13 @@ LOGO.forEach(d => { const p = document.createElementNS(NS,'path'); p.setAttribut
 // ---------- fit 1920×1080 to the window ----------
 const stage = $('#stage'); let S = 1;
 var MOBILE = false, SH = 1080;   // phone: a 390-wide design that fills the screen height
+// iPhone safe areas (status bar / home bar) — the page paints behind them, the stage sits between them
+const SAFE = (() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(d); return d; })();
 function fit(){
   MOBILE = innerWidth <= 760;
-  if (MOBILE) { S = innerWidth/390; SH = innerHeight/S; stage.style.width = '390px'; stage.style.height = SH+'px'; stage.style.transform = `scale(${S})`; }
-  else { S = Math.min(innerWidth/1920, innerHeight/1080); SH = 1080; stage.style.width = ''; stage.style.height = ''; stage.style.transform = `translate(${(innerWidth-1920*S)/2}px,${(innerHeight-1080*S)/2}px) scale(${S})`; }
+  if (MOBILE) { const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sb = parseFloat(cs.paddingBottom) || 0;
+    S = innerWidth/390; SH = (innerHeight - st - sb)/S; stage.style.top = st + 'px'; stage.style.width = '390px'; stage.style.height = SH+'px'; stage.style.transform = `scale(${S})`; }
+  else { S = Math.min(innerWidth/1920, innerHeight/1080); SH = 1080; stage.style.top = ''; stage.style.width = ''; stage.style.height = ''; stage.style.transform = `translate(${(innerWidth-1920*S)/2}px,${(innerHeight-1080*S)/2}px) scale(${S})`; }
 }
 addEventListener('resize', fit); fit();
 
