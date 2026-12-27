@@ -1,4 +1,5 @@
-// Reads a public Google Calendar's .ics feed through the site's own /gcal/ proxy (see _redirects),
+// Reads a public Google Calendar's .ics feed through the site's own /gcal/ proxy (see _redirects, Netlify only;
+// elsewhere it falls back to the Google Calendar API),
 // so it works on any address (netlify preview or ubcdesign.ca) without an API key.
 // ICAL.events(calendarId, from, to) → [[title, start, end, location, description], …]
 // start/end are 'YYYY-MM-DD' for all-day events, ISO strings otherwise. Repeating events are expanded.
@@ -106,12 +107,29 @@ window.ICAL = (() => {
     // one-off moved instances whose original start is outside the range of their series
     return out.sort((p, q) => (p[1] < q[1] ? -1 : 1));
   }
+  // Google Calendar API, used when the /gcal/ route isn't there (any host other than Netlify).
+  // The key only works on ubcdesign.ca (it's restricted to that domain in Google Cloud).
+  const KEY = 'AIzaSyAMIfkiA4643Xx1mp8iV3-vNzTxpBKgt5g';
+  async function viaApi(id, from, to){
+    const q = new URLSearchParams({key: KEY, singleEvents: 'true', orderBy: 'startTime', maxResults: '2500',
+      timeMin: new Date(+from).toISOString(), timeMax: new Date(+to).toISOString()});
+    const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events?${q}`);
+    if (!r.ok) throw new Error('api ' + r.status);
+    const j = await r.json();
+    return (j.items || []).filter(e => e.status !== 'cancelled').map(e => [e.summary || 'event',
+      e.start.date || new Date(e.start.dateTime).toISOString(), e.end ? (e.end.date || new Date(e.end.dateTime).toISOString()) : (e.start.date || new Date(e.start.dateTime).toISOString()),
+      e.location || '', e.description || '']).sort((p, q) => (p[1] < q[1] ? -1 : 1));
+  }
+  let noProxy = false;
   async function events(id, from, to){
-    if (!cache.has(id)) cache.set(id, fetch(`/gcal/${encodeURIComponent(id)}/public/basic.ics`).then(r => {
-      if (!r.ok) throw new Error('ics ' + r.status);
-      return r.text();
-    }).then(t => { if (!/BEGIN:VCALENDAR/.test(t)) throw new Error('not ics'); return parse(t); }).catch(e => { cache.delete(id); throw e; }));
-    return expand(await cache.get(id), +from, +to);
+    if (!noProxy) {
+      if (!cache.has(id)) cache.set(id, fetch(`/gcal/${encodeURIComponent(id)}/public/basic.ics`).then(r => {
+        if (!r.ok) throw new Error('ics ' + r.status);
+        return r.text();
+      }).then(t => { if (!/BEGIN:VCALENDAR/.test(t)) throw new Error('not ics'); return parse(t); }).catch(e => { cache.delete(id); throw e; }));
+      try { return expand(await cache.get(id), +from, +to); } catch (e) { noProxy = true; }
+    }
+    return viaApi(id, from, to);
   }
   return {events, parse, expand};
 })();

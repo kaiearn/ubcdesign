@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/gcal/:path*", "destination": "https://calendar.google.com/calendar/ical/:path*" }
+  ]
+}
