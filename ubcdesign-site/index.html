@@ -283,9 +283,14 @@ const stage = $('#stage'); let S = 1, OX = 0, OY = 0;
 function fit(){
   const W = innerWidth, H = innerHeight;
   const mob = W <= 760;
-  S = mob ? H/1080 : Math.min(W/1920, H/1080);
-  OX = mob ? W*.55 - 1240*S : (W - 1920*S)/2; OY = 0;   /* top-anchored so the ruler sits exactly where it does on every other page */
+  S = mob ? H/1080 : W/1920;   /* same width-based scale as every other page, so the ruler and nav never shift */
+  OX = mob ? W*.55 - 1240*S : 0; OY = 0;
   stage.style.transform = `translate(${OX}px,${OY}px) scale(${S})`;
+  /* window wider than 16:9: the 1080 composition is a little taller than the window, so let the page scroll the difference */
+  const tall = !mob && 1080*S > H + 1, de = document.documentElement;
+  stage.style.position = tall ? 'absolute' : ''; stage.style.overflow = tall ? 'clip' : '';   /* orbs stay inside the 1080 frame, no empty scroll below the footer */
+  document.body.style.height = tall ? (1080*S) + 'px' : '';
+  de.style.overflowY = document.body.style.overflowY = tall ? 'auto' : '';
   const fx = $('#fx'), dpr = Math.min(devicePixelRatio||1, 2);
   fx.width = Math.round(1920*S*dpr); fx.height = Math.round(1080*S*dpr);
   fxc.setTransform(fx.width/1920,0,0,fx.height/1080,0,0);

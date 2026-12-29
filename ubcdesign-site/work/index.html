@@ -138,7 +138,7 @@ body.open #rail{-webkit-mask-image:none;mask-image:none}
 #tag p{position:relative;margin:0}   /* stacked, so a long title pushes the names down instead of overlapping */
 #tagt{line-height:23px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #tags{line-height:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#hint{position:absolute;left:96px;top:1000px;font-size:11px;opacity:.45;transition:opacity .5s}
+#hint{translate:0 var(--dy,0px);position:absolute;left:96px;top:1000px;font-size:11px;opacity:.45;transition:opacity .5s}
 .closed-only{transition:opacity .5s}
 body.open .closed-only{opacity:0;pointer-events:none}
 /* project panel */
@@ -294,9 +294,9 @@ img.raw{object-fit:contain!important;padding:7%;background:#fff;box-sizing:borde
 <div id="stage">
   <svg id="grid" width="1920" height="1080" style="position:absolute;inset:0" aria-hidden="true"></svg>
   <div class="hair" style="top:46px"></div><div class="sq" style="left:44px;top:42px"></div>
-  <div class="hair" style="top:1030px"></div><div class="sq" style="left:1867px;top:1026px"></div>
-  <p class="micro" style="left:48px;top:1042px">©design undergraduate society 2027<span class="kcredit" style="margin-left:20px;opacity:.8">· design by kai earn</span></p>
-  <p class="micro" style="left:1780px;top:1042px">ver 2027.1</p>
+  <div class="hair" style="top:1030px;translate:0 var(--dy,0px)"></div><div class="sq" style="left:1867px;top:1026px;translate:0 var(--dy,0px)"></div>
+  <p class="micro" style="left:48px;top:1042px;translate:0 var(--dy,0px)">©design undergraduate society 2027<span class="kcredit" style="margin-left:20px;opacity:.8">· design by kai earn</span></p>
+  <p class="micro" style="left:1780px;top:1042px;translate:0 var(--dy,0px)">ver 2027.1</p>
 
   <div id="scene"><svg id="guide" width="1920" height="1080" aria-hidden="true"><path d="M190 1130L1790 -36" stroke="#0b1c20" stroke-opacity=".14" stroke-dasharray="4 8"/></svg><div id="rail"></div></div>
 
@@ -381,7 +381,9 @@ function fit(){
   MOBILE = innerWidth <= 760;
   if (MOBILE) { const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sb = parseFloat(cs.paddingBottom) || 0;
     S = innerWidth/390; SH = (innerHeight - st - sb)/S; stage.style.top = st + 'px'; stage.style.width = '390px'; stage.style.height = SH+'px'; stage.style.transform = `scale(${S})`; }
-  else { S = Math.min(innerWidth/1920, innerHeight/1080); SH = 1080; stage.style.top = ''; stage.style.width = ''; stage.style.height = ''; stage.style.transform = `translate(${(innerWidth-1920*S)/2}px,0px) scale(${S})`;   /* top-anchored, same as the other pages */ }
+  else { S = innerWidth/1920; SH = 1080; stage.style.top = ''; stage.style.width = ''; stage.style.transform = `scale(${S})`;   /* same width-based scale as every other page, so the ruler and nav never shift */
+    const DY = Math.min(0, innerHeight/S - 1080);   /* window wider than 16:9: lift the footer band so it stays on screen */
+    stage.style.height = (1080 + DY) + 'px'; stage.style.setProperty('--dy', DY + 'px'); }
 }
 addEventListener('resize', fit); fit();
 
