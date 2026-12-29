@@ -12,6 +12,21 @@
   css.textContent = `
   .rnav{position:absolute;left:0;top:0;width:100%;height:calc(120px*var(--s,1));z-index:40;opacity:0;view-transition-name:desus-nav;pointer-events:none}
   .rnav.in{opacity:1}
+  .rnav .lk{position:absolute;inset:0;view-transition-name:desus-nav-links}
+  .rnav.home .lk{display:none}
+  .rnav span.cn.lo{display:none}
+  .rnav.home span.cn.lo{display:block}
+  /* arriving from the home page (or a first visit): the index writes itself onto the ruler */
+  .rnav.enter .lk a{animation:rnav-a .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.18s + var(--k)*.07s)}
+  .rnav.enter .lk i.seg.on{animation:rnav-seg .8s cubic-bezier(.65,0,.25,1) both;animation-delay:.55s}
+  @keyframes rnav-a{from{opacity:0;transform:translateY(calc(7px*var(--s,1)));filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes rnav-seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  ::view-transition-old(desus-nav-links):only-child{animation:rnav-out .4s cubic-bezier(.4,0,.2,1) both}
+  ::view-transition-new(desus-nav-links):only-child{animation:none}
+  ::view-transition-old(desus-nav-links){animation:none;opacity:0}
+  ::view-transition-new(desus-nav-links){animation:none}
+  ::view-transition-group(desus-nav-links){animation:none}
+  @media (prefers-reduced-motion:reduce){.rnav.enter .lk a,.rnav.enter .lk i.seg.on{animation:none}}
   .rnav.first{transition:opacity .8s ease}
   .rnav i.seg.on{view-transition-name:desus-nav-cur}
   ::view-transition-group(desus-nav){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
@@ -21,7 +36,7 @@
   ::view-transition-old(desus-nav-cur),::view-transition-new(desus-nav-cur){animation:none;height:100%}
   ::view-transition-old(desus-nav-cur){opacity:0}
   ::view-transition-old(desus-nav-cur):only-child{opacity:1;animation:rnav-out .45s cubic-bezier(.4,0,.2,1) both}
-  ::view-transition-new(desus-nav-cur):only-child{animation:rnav-in .55s cubic-bezier(.2,.7,.2,1) both}
+  ::view-transition-new(desus-nav-cur):only-child{animation:none}
   @keyframes rnav-out{to{opacity:0}}
   @keyframes rnav-in{from{opacity:0;transform:scaleX(.2);transform-origin:left center}}
   /* browsers without native page transitions: fade the page but keep the nav and logo in place */
@@ -74,16 +89,19 @@
 
   // ---------------- desktop: ruler index ----------------
   const nav = document.createElement('nav');
-  nav.className = 'rnav'; nav.setAttribute('aria-label', 'Site');
+  nav.className = 'rnav' + (CUR < 0 ? ' home' : ''); nav.setAttribute('aria-label', 'Site');
+  const lk = document.createElement('div'); lk.className = 'lk'; nav.appendChild(lk);
+  let prev = null; try { prev = sessionStorage.getItem('desus-prev'); sessionStorage.setItem('desus-prev', CUR < 0 ? 'home' : seg); } catch (e) {}
+  if (CUR >= 0 && (prev === null || prev === 'home')) nav.classList.add('enter');
   const links = PAGES.map(([t, href], i) => {
     const a = document.createElement('a'); a.href = href; if (i === CUR) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
-    a.innerHTML = `<span class="n">${pad(i)}</span><span class="t">${t}</span>`; nav.appendChild(a); return a;
+    a.innerHTML = `<span class="n">${pad(i)}</span><span class="t">${t}</span>`; a.style.setProperty('--k', i); lk.appendChild(a); return a;
   });
-  const segs = PAGES.map((_, i) => { const s = document.createElement('i'); s.className = 'seg' + (i === CUR ? ' on' : ''); nav.appendChild(s); return s; });
+  const segs = PAGES.map((_, i) => { const s = document.createElement('i'); s.className = 'seg' + (i === CUR ? ' on' : ''); lk.appendChild(s); return s; });
   if (CUR >= 0) segs[CUR].appendChild(document.createElement('b'));
   const rule = document.createElement('i'); rule.className = 'rule'; nav.prepend(rule);
   const sq = document.createElement('i'); sq.className = 'sq'; nav.prepend(sq);
-  const cnums = [...Array(7)].map((_, k) => { const e = document.createElement('span'); e.className = 'cn'; e.textContent = String(k + 6).padStart(2, '0'); nav.appendChild(e); return e; });
+  const cnums = [...Array(12)].map((_, k) => { const e = document.createElement('span'); e.className = 'cn' + (k < 5 ? ' lo' : ''); e.textContent = String(k + 1).padStart(2, '0'); nav.appendChild(e); return e; });
   links.forEach((a, i) => { a.addEventListener('mouseenter', () => segs[i].classList.add('hov')); a.addEventListener('mouseleave', () => segs[i].classList.remove('hov')); a.addEventListener('focus', () => segs[i].classList.add('hov')); a.addEventListener('blur', () => segs[i].classList.remove('hov')); });
 
   const rulerNums = () => {
@@ -142,7 +160,7 @@
     { const L = xs[0] - 6, a = toPage(svg, L, 46), b = toPage(svg, L + 12 * C, 46), q = toPage(svg, L - 4, 42);
       rule.style.cssText = `left:${a.x}px;top:${a.y}px;width:${b.x - a.x}px;height:${Math.max(1, s)}px`;
       sq.style.cssText = `left:${q.x}px;top:${q.y}px;width:${9 * s}px;height:${9 * s}px`;
-      for (let k = 0; k < 7; k++) { const p = toPage(svg, L + (k + 5) * C + 6, 64); cnums[k].style.left = p.x + 'px'; cnums[k].style.top = (p.y - 7.5 * s) + 'px'; }
+      for (let k = 0; k < 12; k++) { const p = toPage(svg, L + k * C + 6, 64); cnums[k].style.left = p.x + 'px'; cnums[k].style.top = (p.y - 7.5 * s) + 'px'; }
       hidePageRuler(a, b, q, s); }
     for (let i = 0; i < 5; i++) {
       const t = ts[i]; t.style.opacity = '0';
@@ -155,7 +173,7 @@
     reveal();
   }
   let lastSig = '', hidDone = false;
-  const KEY = () => `desus-nav:${seg}:${innerWidth}x${innerHeight}`;
+  const KEY = () => `desus-nav2:${seg}:${innerWidth}x${innerHeight}`;
   let shown = false;
   function reveal() {
     if (shown) return; shown = true;
@@ -170,7 +188,7 @@
     let c = null; try { c = JSON.parse(sessionStorage.getItem(KEY()) || 'null'); } catch (e) {}
     if (c) { nav.style.setProperty('--s', c.s); if (c.r) { rule.style.cssText = c.r; sq.style.cssText = c.q; c.n.forEach(([x, y], k) => { cnums[k].style.left = x; cnums[k].style.top = y; }); } c.l.forEach(([x, y], i) => { links[i].style.left = x; links[i].style.top = y; }); c.g.forEach(([x, y, w], i) => { segs[i].style.left = x; segs[i].style.top = y; segs[i].style.width = w; }); }
     else { const s = innerWidth / 1920; nav.style.setProperty('--s', s.toFixed(4));
-      rule.style.cssText = `left:${48*s}px;top:${46*s}px;width:${1824*s}px;height:${Math.max(1,s)}px`; sq.style.cssText = `left:${44*s}px;top:${42*s}px;width:${9*s}px;height:${9*s}px`; cnums.forEach((e, k) => { e.style.left = (48 + (k+5)*152 + 6) * s + 'px'; e.style.top = (64 - 7.5) * s + 'px'; });
+      rule.style.cssText = `left:${48*s}px;top:${46*s}px;width:${1824*s}px;height:${Math.max(1,s)}px`; sq.style.cssText = `left:${44*s}px;top:${42*s}px;width:${9*s}px;height:${9*s}px`; cnums.forEach((e, k) => { e.style.left = (48 + k*152 + 6) * s + 'px'; e.style.top = (64 - 7.5) * s + 'px'; });
       for (let i = 0; i < 5; i++) { const cx = 48 + i * 152; links[i].style.left = (cx + 6) * s + 'px'; links[i].style.top = (64 - 13) * s + 'px'; segs[i].style.left = cx * s + 'px'; segs[i].style.top = (46 - 0.5) * s + 'px'; segs[i].style.width = 152 * s + 'px'; } }
     reveal();
   }
