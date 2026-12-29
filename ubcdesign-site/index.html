@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* text isn't highlightable; email addresses and text boxes still are */
 html{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 input,textarea,[contenteditable],a[href^="mailto:"],a[href^="mailto:"] *{-webkit-user-select:text;user-select:text}</style>
+<link rel="expect" href="#nav-ready" blocking="render">
 </head>
 <body>
 <h1 class="sr">DESUS, Design Undergraduate Society</h1>
@@ -479,6 +480,6 @@ requestAnimationFrame(loop);
 intro();
 }
 </script>
-<script src="/nav.js"></script>
+<script src="/nav.js"></script><i id="nav-ready" hidden></i>
 </body>
 </html>

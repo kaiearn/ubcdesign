@@ -15,9 +15,15 @@
   .rnav.first{transition:opacity .8s ease}
   .rnav i.seg.on{view-transition-name:desus-nav-cur}
   ::view-transition-group(desus-nav){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
-  ::view-transition-old(desus-nav),::view-transition-new(desus-nav){animation-duration:.45s}
-  ::view-transition-group(desus-nav-cur){animation-duration:.6s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
-  ::view-transition-old(desus-nav-cur),::view-transition-new(desus-nav-cur){animation-duration:.6s;height:100%}
+  ::view-transition-old(desus-nav){animation:none;opacity:0}
+  ::view-transition-new(desus-nav){animation:none;opacity:1}
+  ::view-transition-group(desus-nav-cur){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+  ::view-transition-old(desus-nav-cur),::view-transition-new(desus-nav-cur){animation:none;height:100%}
+  ::view-transition-old(desus-nav-cur){opacity:0}
+  ::view-transition-old(desus-nav-cur):only-child{opacity:1;animation:rnav-out .45s cubic-bezier(.4,0,.2,1) both}
+  ::view-transition-new(desus-nav-cur):only-child{animation:rnav-in .55s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rnav-out{to{opacity:0}}
+  @keyframes rnav-in{from{opacity:0;transform:scaleX(.2);transform-origin:left center}}
   /* browsers without native page transitions: fade the page but keep the nav and logo in place */
   html.vt-fallback body{animation:none!important}
   html.vt-fallback body > :not(.rnav):not(#logo):not(script):not(style){animation:vt-in .6s cubic-bezier(.33,0,.2,1) both}
@@ -91,10 +97,10 @@
   // the shared ruler replaces each page's own copy, so the bar never redraws or moves between pages
   function hidePageRuler(a, b, q, s) {
     const top = a.y - scrollY, x0 = a.x - scrollX, w = b.x - a.x;
-    for (const e of document.querySelectorAll('body *')) {
+    for (const e of document.querySelectorAll('body line, body rect, body path, body div, body i, body span')) {
       if (e.closest('.rnav')) continue;
       const r = e.getBoundingClientRect();
-      if (r.height <= Math.max(3, 2 * s) && r.width > w * .9 && Math.abs(r.top - top) < 2 && Math.abs(r.left - x0) < 3) e.style.visibility = 'hidden';
+      if (r.height <= Math.max(3, 2 * s) && r.width > w * .9 && Math.abs(r.top - top) < 2 && Math.abs(r.left - x0) < 3) { e.style.visibility = 'hidden'; hidDone = true; }
       else if (r.width > 4 * s && r.width < 14 * s && Math.abs(r.width - r.height) < 1.5 && Math.abs(r.left - (q.x - scrollX)) < 3 && Math.abs(r.top - (q.y - scrollY)) < 3) e.style.visibility = 'hidden';
     }
     for (const t of document.querySelectorAll('svg text')) if (String(t.getAttribute('y')) === '64' && /^(0[1-9]|1[0-2])$/.test((t.textContent || '').trim())) t.style.opacity = '0';
@@ -127,7 +133,11 @@
     const C = (xs[1] - xs[0]) || 152;
     const a0 = toPage(svg, xs[0], 64), a1 = toPage(svg, xs[0] + C, 64);
     if (!a0 || !a1) return;
-    const s = (a1.x - a0.x) / C; nav.style.setProperty('--s', s.toFixed(4));
+    const s = (a1.x - a0.x) / C;
+    const sig = [innerWidth, innerHeight, a0.x.toFixed(1), a0.y.toFixed(1), s.toFixed(4), document.querySelectorAll('svg').length].join();
+    if (sig === lastSig && hidDone) return;                    // nothing moved: don't rescan the page (keeps the transition smooth)
+    lastSig = sig;
+    nav.style.setProperty('--s', s.toFixed(4));
     unifyRuler(ts, svg, xs[0] - 6, C);
     { const L = xs[0] - 6, a = toPage(svg, L, 46), b = toPage(svg, L + 12 * C, 46), q = toPage(svg, L - 4, 42);
       rule.style.cssText = `left:${a.x}px;top:${a.y}px;width:${b.x - a.x}px;height:${Math.max(1, s)}px`;
@@ -144,6 +154,7 @@
     try { sessionStorage.setItem(KEY(), JSON.stringify({ s, l: links.map(a => [a.style.left, a.style.top]), g: segs.map(g => [g.style.left, g.style.top, g.style.width]), r: rule.style.cssText, q: sq.style.cssText, n: cnums.map(e => [e.style.left, e.style.top]) })); } catch (e) {}
     reveal();
   }
+  let lastSig = '', hidDone = false;
   const KEY = () => `desus-nav:${seg}:${innerWidth}x${innerHeight}`;
   let shown = false;
   function reveal() {
@@ -199,5 +210,5 @@
     addEventListener('load', layout);
     if (document.fonts) document.fonts.ready.then(layout);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);   // run now: the nav must exist in the page's first frame so the transition can carry it across
 })();
