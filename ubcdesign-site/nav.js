@@ -10,8 +10,19 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  .rnav{position:absolute;left:0;top:0;width:0;height:0;z-index:40;opacity:0;transition:opacity .8s ease;view-transition-name:desus-nav;pointer-events:none}
+  .rnav{position:absolute;left:0;top:0;width:100%;height:calc(120px*var(--s,1));z-index:40;opacity:0;view-transition-name:desus-nav;pointer-events:none}
   .rnav.in{opacity:1}
+  .rnav.first{transition:opacity .8s ease}
+  .rnav i.seg.on{view-transition-name:desus-nav-cur}
+  ::view-transition-group(desus-nav){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+  ::view-transition-old(desus-nav),::view-transition-new(desus-nav){animation-duration:.45s}
+  ::view-transition-group(desus-nav-cur){animation-duration:.6s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+  ::view-transition-old(desus-nav-cur),::view-transition-new(desus-nav-cur){animation-duration:.6s;height:100%}
+  /* browsers without native page transitions: fade the page but keep the nav and logo in place */
+  html.vt-fallback body{animation:none!important}
+  html.vt-fallback body > :not(.rnav):not(#logo):not(script):not(style){animation:vt-in .6s cubic-bezier(.33,0,.2,1) both}
+  html.vt-leaving body{opacity:1!important}
+  html.vt-leaving body > :not(.rnav):not(#logo):not(script):not(style){opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
   .rnav a{position:absolute;display:flex;align-items:baseline;gap:calc(8px*var(--s,1));padding:calc(4px*var(--s,1)) 0;color:#0b1c20;text-decoration:none;pointer-events:auto;
     font:calc(11px*var(--s,1))/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
   .rnav a span{position:static!important;display:inline!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important}
@@ -25,7 +36,7 @@
   .rnav i.seg{height:calc(2px*var(--s,1));transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .rnav i.seg.on,.rnav i.seg.hov{transform:scaleX(1)}
   .rnav i.seg.hov:not(.on){opacity:.55}
-  .rnav i.mk{width:calc(7px*var(--s,1));height:calc(7px*var(--s,1))}
+  .rnav i.seg b{position:absolute;left:calc(-3px*var(--s,1));top:calc(-2.5px*var(--s,1));width:calc(7px*var(--s,1));height:calc(7px*var(--s,1));background:#0b1c20}
   .mnav-btn{pointer-events:auto!important;cursor:pointer;opacity:.9!important;-webkit-tap-highlight-color:transparent;z-index:50}
   .mnav-dim{position:fixed;left:0;right:0;bottom:-100px;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:900;background:rgba(238,243,242,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s ease}
   .mnav-sheet{position:fixed;left:24px;right:24px;top:calc(env(safe-area-inset-top,0px) + 82px);z-index:901;padding:18px 20px 10px;box-sizing:border-box;
@@ -58,7 +69,7 @@
     a.innerHTML = `<span class="n">${pad(i)}</span><span class="t">${t}</span>`; nav.appendChild(a); return a;
   });
   const segs = PAGES.map((_, i) => { const s = document.createElement('i'); s.className = 'seg' + (i === CUR ? ' on' : ''); nav.appendChild(s); return s; });
-  const mk = document.createElement('i'); mk.className = 'mk'; if (CUR >= 0) nav.appendChild(mk);
+  if (CUR >= 0) segs[CUR].appendChild(document.createElement('b'));
   links.forEach((a, i) => { a.addEventListener('mouseenter', () => segs[i].classList.add('hov')); a.addEventListener('mouseleave', () => segs[i].classList.remove('hov')); a.addEventListener('focus', () => segs[i].classList.add('hov')); a.addEventListener('blur', () => segs[i].classList.remove('hov')); });
 
   const rulerNums = () => {
@@ -71,7 +82,6 @@
   };
   const toPage = (svg, x, y) => { const m = svg.getScreenCTM(); if (!m) return null; const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(m); return { x: q.x + scrollX, y: q.y + scrollY }; };
 
-  let placed = false;
   function layout() {
     if (phone()) { nav.style.display = 'none'; return; }
     const ts = rulerNums();
@@ -89,9 +99,27 @@
       const base = toPage(svg, colX + 6, 64), line = toPage(svg, colX, 46);
       const a = links[i]; a.style.left = base.x + 'px'; a.style.top = (base.y - 13 * s) + 'px';
       const g = segs[i]; g.style.left = line.x + 'px'; g.style.top = (line.y - 0.5 * s) + 'px'; g.style.width = (C * s) + 'px';
-      if (i === CUR) { mk.style.left = (line.x - 3 * s) + 'px'; mk.style.top = (line.y - 3.5 * s) + 'px'; }
     }
-    if (!placed) { placed = true; requestAnimationFrame(() => setTimeout(() => nav.classList.add('in'), 250)); }
+    try { sessionStorage.setItem(KEY(), JSON.stringify({ s, l: links.map(a => [a.style.left, a.style.top]), g: segs.map(g => [g.style.left, g.style.top, g.style.width]) })); } catch (e) {}
+    reveal();
+  }
+  const KEY = () => `desus-nav:${seg}:${innerWidth}x${innerHeight}`;
+  let shown = false;
+  function reveal() {
+    if (shown) return; shown = true;
+    let seen = false; try { seen = sessionStorage.getItem('desus-nav-seen') === '1'; sessionStorage.setItem('desus-nav-seen', '1'); } catch (e) {}
+    if (seen) nav.classList.add('in');                       // every page after the first: already there, no fade
+    else { nav.classList.add('first'); requestAnimationFrame(() => setTimeout(() => nav.classList.add('in'), 250)); }
+  }
+  // place the nav straight away, before the page has drawn its ruler: from this page's last position if known,
+  // otherwise from the design grid (columns of 152 starting at 48 on a 1920-wide page, ruler at y 46)
+  function preplace() {
+    if (phone()) { nav.style.display = 'none'; return; }
+    let c = null; try { c = JSON.parse(sessionStorage.getItem(KEY()) || 'null'); } catch (e) {}
+    if (c) { nav.style.setProperty('--s', c.s); c.l.forEach(([x, y], i) => { links[i].style.left = x; links[i].style.top = y; }); c.g.forEach(([x, y, w], i) => { segs[i].style.left = x; segs[i].style.top = y; segs[i].style.width = w; }); }
+    else { const s = innerWidth / 1920; nav.style.setProperty('--s', s.toFixed(4));
+      for (let i = 0; i < 5; i++) { const cx = 48 + i * 152; links[i].style.left = (cx + 6) * s + 'px'; links[i].style.top = (64 - 13) * s + 'px'; segs[i].style.left = cx * s + 'px'; segs[i].style.top = (46 - 0.5) * s + 'px'; segs[i].style.width = 152 * s + 'px'; } }
+    reveal();
   }
 
   // ---------------- phone: label menu ----------------
@@ -123,7 +151,7 @@
 
   function init() {
     document.body.appendChild(nav);
-    layout(); phoneMenu();
+    preplace(); layout(); phoneMenu();
     [120, 400, 900, 1800, 3000].forEach(t => setTimeout(() => { layout(); phoneMenu(); }, t));
     addEventListener('resize', () => { layout(); phoneMenu(); });
     addEventListener('load', layout);
