@@ -25,7 +25,7 @@
   html.vt-leaving body > :not(.rnav):not(#logo):not(script):not(style){opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
   .rnav a{position:absolute;display:flex;align-items:baseline;gap:calc(8px*var(--s,1));padding:calc(4px*var(--s,1)) 0;color:#0b1c20;text-decoration:none;pointer-events:auto;
     font:calc(11px*var(--s,1))/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-  .rnav a span{position:static!important;display:inline!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important}
+  .rnav a span{position:static!important;display:inline!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important;line-height:1!important;vertical-align:baseline!important;font-family:"IBM Plex Mono",ui-monospace,monospace!important;letter-spacing:.04em!important;text-transform:none!important}
   .rnav a .n{font-size:calc(9px*var(--s,1));opacity:.45;transition:opacity .3s}
   .rnav a .t{opacity:.62;transition:opacity .3s}
   .rnav a:hover .t,.rnav a:focus-visible .t,.rnav a.on .t{opacity:1}
