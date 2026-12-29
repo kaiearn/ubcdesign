@@ -36,6 +36,11 @@
   .rnav i.seg{height:calc(2px*var(--s,1));transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .rnav i.seg.on,.rnav i.seg.hov{transform:scaleX(1)}
   .rnav i.seg.hov:not(.on){opacity:.55}
+  .rnav i.rule{background:#0b1c20;opacity:.35;transform-origin:left center}
+  .rnav.first i.rule{animation:rnav-draw 1.2s cubic-bezier(.65,0,.25,1) both}
+  .rnav i.sq{background:#0b1c20;opacity:.6}
+  .rnav span.cn{position:absolute;font:calc(9px*var(--s,1))/1 "Helvetica Neue",Helvetica,Inter,Arial,sans-serif;color:#0b1c20;opacity:.3;white-space:nowrap;pointer-events:none}
+  @keyframes rnav-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .rnav i.seg b{position:absolute;left:calc(-3px*var(--s,1));top:calc(-2.5px*var(--s,1));width:calc(7px*var(--s,1));height:calc(7px*var(--s,1));background:#0b1c20}
   .mnav-btn{pointer-events:auto!important;cursor:pointer;opacity:.9!important;-webkit-tap-highlight-color:transparent;z-index:50}
   .mnav-dim{position:fixed;left:0;right:0;bottom:-100px;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:900;background:rgba(238,243,242,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s ease}
@@ -70,6 +75,9 @@
   });
   const segs = PAGES.map((_, i) => { const s = document.createElement('i'); s.className = 'seg' + (i === CUR ? ' on' : ''); nav.appendChild(s); return s; });
   if (CUR >= 0) segs[CUR].appendChild(document.createElement('b'));
+  const rule = document.createElement('i'); rule.className = 'rule'; nav.prepend(rule);
+  const sq = document.createElement('i'); sq.className = 'sq'; nav.prepend(sq);
+  const cnums = [...Array(7)].map((_, k) => { const e = document.createElement('span'); e.className = 'cn'; e.textContent = String(k + 6).padStart(2, '0'); nav.appendChild(e); return e; });
   links.forEach((a, i) => { a.addEventListener('mouseenter', () => segs[i].classList.add('hov')); a.addEventListener('mouseleave', () => segs[i].classList.remove('hov')); a.addEventListener('focus', () => segs[i].classList.add('hov')); a.addEventListener('blur', () => segs[i].classList.remove('hov')); });
 
   const rulerNums = () => {
@@ -80,6 +88,17 @@
     }
     return ['01', '02', '03', '04', '05', '06'].map(k => found[k]);
   };
+  // the shared ruler replaces each page's own copy, so the bar never redraws or moves between pages
+  function hidePageRuler(a, b, q, s) {
+    const top = a.y - scrollY, x0 = a.x - scrollX, w = b.x - a.x;
+    for (const e of document.querySelectorAll('body *')) {
+      if (e.closest('.rnav')) continue;
+      const r = e.getBoundingClientRect();
+      if (r.height <= Math.max(3, 2 * s) && r.width > w * .9 && Math.abs(r.top - top) < 2 && Math.abs(r.left - x0) < 3) e.style.visibility = 'hidden';
+      else if (r.width > 4 * s && r.width < 14 * s && Math.abs(r.width - r.height) < 1.5 && Math.abs(r.left - (q.x - scrollX)) < 3 && Math.abs(r.top - (q.y - scrollY)) < 3) e.style.visibility = 'hidden';
+    }
+    for (const t of document.querySelectorAll('svg text')) if (String(t.getAttribute('y')) === '64' && /^(0[1-9]|1[0-2])$/.test((t.textContent || '').trim())) t.style.opacity = '0';
+  }
   // every page draws its own ruler; make them identical so nothing shifts between pages
   function unifyRuler(ts, svg, L, C) {
     for (const t of document.querySelectorAll('svg text')) {
@@ -110,6 +129,11 @@
     if (!a0 || !a1) return;
     const s = (a1.x - a0.x) / C; nav.style.setProperty('--s', s.toFixed(4));
     unifyRuler(ts, svg, xs[0] - 6, C);
+    { const L = xs[0] - 6, a = toPage(svg, L, 46), b = toPage(svg, L + 12 * C, 46), q = toPage(svg, L - 4, 42);
+      rule.style.cssText = `left:${a.x}px;top:${a.y}px;width:${b.x - a.x}px;height:${Math.max(1, s)}px`;
+      sq.style.cssText = `left:${q.x}px;top:${q.y}px;width:${9 * s}px;height:${9 * s}px`;
+      for (let k = 0; k < 7; k++) { const p = toPage(svg, L + (k + 5) * C + 6, 64); cnums[k].style.left = p.x + 'px'; cnums[k].style.top = (p.y - 7.5 * s) + 'px'; }
+      hidePageRuler(a, b, q, s); }
     for (let i = 0; i < 5; i++) {
       const t = ts[i]; t.style.opacity = '0';
       const colX = xs[0] + i * C - 6;
@@ -117,7 +141,7 @@
       const a = links[i]; a.style.left = base.x + 'px'; a.style.top = (base.y - 13 * s) + 'px';
       const g = segs[i]; g.style.left = line.x + 'px'; g.style.top = (line.y - 0.5 * s) + 'px'; g.style.width = (C * s) + 'px';
     }
-    try { sessionStorage.setItem(KEY(), JSON.stringify({ s, l: links.map(a => [a.style.left, a.style.top]), g: segs.map(g => [g.style.left, g.style.top, g.style.width]) })); } catch (e) {}
+    try { sessionStorage.setItem(KEY(), JSON.stringify({ s, l: links.map(a => [a.style.left, a.style.top]), g: segs.map(g => [g.style.left, g.style.top, g.style.width]), r: rule.style.cssText, q: sq.style.cssText, n: cnums.map(e => [e.style.left, e.style.top]) })); } catch (e) {}
     reveal();
   }
   const KEY = () => `desus-nav:${seg}:${innerWidth}x${innerHeight}`;
@@ -133,8 +157,9 @@
   function preplace() {
     if (phone()) { nav.style.display = 'none'; return; }
     let c = null; try { c = JSON.parse(sessionStorage.getItem(KEY()) || 'null'); } catch (e) {}
-    if (c) { nav.style.setProperty('--s', c.s); c.l.forEach(([x, y], i) => { links[i].style.left = x; links[i].style.top = y; }); c.g.forEach(([x, y, w], i) => { segs[i].style.left = x; segs[i].style.top = y; segs[i].style.width = w; }); }
+    if (c) { nav.style.setProperty('--s', c.s); if (c.r) { rule.style.cssText = c.r; sq.style.cssText = c.q; c.n.forEach(([x, y], k) => { cnums[k].style.left = x; cnums[k].style.top = y; }); } c.l.forEach(([x, y], i) => { links[i].style.left = x; links[i].style.top = y; }); c.g.forEach(([x, y, w], i) => { segs[i].style.left = x; segs[i].style.top = y; segs[i].style.width = w; }); }
     else { const s = innerWidth / 1920; nav.style.setProperty('--s', s.toFixed(4));
+      rule.style.cssText = `left:${48*s}px;top:${46*s}px;width:${1824*s}px;height:${Math.max(1,s)}px`; sq.style.cssText = `left:${44*s}px;top:${42*s}px;width:${9*s}px;height:${9*s}px`; cnums.forEach((e, k) => { e.style.left = (48 + (k+5)*152 + 6) * s + 'px'; e.style.top = (64 - 7.5) * s + 'px'; });
       for (let i = 0; i < 5; i++) { const cx = 48 + i * 152; links[i].style.left = (cx + 6) * s + 'px'; links[i].style.top = (64 - 13) * s + 'px'; segs[i].style.left = cx * s + 'px'; segs[i].style.top = (46 - 0.5) * s + 'px'; segs[i].style.width = 152 * s + 'px'; } }
     reveal();
   }

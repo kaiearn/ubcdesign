@@ -71,7 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="../ical.js"></script>
 <link rel="stylesheet" href="../m.css">
 <script src="../m.js"></script>
-<style id="noselect">/* text isn't highlightable; email addresses and text boxes still are */
+<style id="noselect">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{display:none;width:0;height:0}/* no scrollbar gutter: every page keeps the full window width, so the ruler is identical on short and long pages */
+/* text isn't highlightable; email addresses and text boxes still are */
 html{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 input,textarea,[contenteditable],a[href^="mailto:"],a[href^="mailto:"] *{-webkit-user-select:text;user-select:text}</style>
 </head>
