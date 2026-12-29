@@ -283,7 +283,7 @@ function fit(){
   const W = innerWidth, H = innerHeight;
   const mob = W <= 760;
   S = mob ? H/1080 : Math.min(W/1920, H/1080);
-  OX = mob ? W*.55 - 1240*S : (W - 1920*S)/2; OY = mob ? 0 : (H - 1080*S)/2;
+  OX = mob ? W*.55 - 1240*S : (W - 1920*S)/2; OY = 0;   /* top-anchored so the ruler sits exactly where it does on every other page */
   stage.style.transform = `translate(${OX}px,${OY}px) scale(${S})`;
   const fx = $('#fx'), dpr = Math.min(devicePixelRatio||1, 2);
   fx.width = Math.round(1920*S*dpr); fx.height = Math.round(1080*S*dpr);

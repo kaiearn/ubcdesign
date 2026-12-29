@@ -80,6 +80,22 @@
     }
     return ['01', '02', '03', '04', '05', '06'].map(k => found[k]);
   };
+  // every page draws its own ruler; make them identical so nothing shifts between pages
+  function unifyRuler(ts, svg, L, C) {
+    for (const t of document.querySelectorAll('svg text')) {
+      if (String(t.getAttribute('y')) !== '64' || !/^(0[1-9]|1[0-2])$/.test((t.textContent || '').trim())) continue;
+      t.setAttribute('font-family', 'Helvetica Neue,Helvetica,Inter,Arial,sans-serif'); t.setAttribute('font-size', '9');
+      t.setAttribute('fill', '#0b1c20'); t.setAttribute('fill-opacity', '.3'); t.style.fontFamily = 'Helvetica Neue,Helvetica,Inter,Arial,sans-serif'; t.style.letterSpacing = '0';
+    }
+    const m = svg.getScreenCTM(); if (!m) return;
+    const colX = [...Array(13)].map((_, i) => { const p = svg.createSVGPoint(); p.x = L + i * C; p.y = 46; return p.matrixTransform(m).x; });
+    for (const e of document.querySelectorAll('svg line, svg rect')) {
+      const b = e.getBoundingClientRect(); if (b.height < 300 || b.width > 1.6) continue;
+      if (!colX.some(x => Math.abs(b.left - x) < 1.2)) continue;
+      if (e.tagName === 'rect') { e.setAttribute('fill', '#0b1c20'); e.setAttribute('fill-opacity', '.045'); }
+      else { e.setAttribute('stroke', '#0b1c20'); e.setAttribute('stroke-opacity', '.045'); }
+    }
+  }
   const toPage = (svg, x, y) => { const m = svg.getScreenCTM(); if (!m) return null; const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(m); return { x: q.x + scrollX, y: q.y + scrollY }; };
 
   function layout() {
@@ -93,6 +109,7 @@
     const a0 = toPage(svg, xs[0], 64), a1 = toPage(svg, xs[0] + C, 64);
     if (!a0 || !a1) return;
     const s = (a1.x - a0.x) / C; nav.style.setProperty('--s', s.toFixed(4));
+    unifyRuler(ts, svg, xs[0] - 6, C);
     for (let i = 0; i < 5; i++) {
       const t = ts[i]; t.style.opacity = '0';
       const colX = xs[0] + i * C - 6;

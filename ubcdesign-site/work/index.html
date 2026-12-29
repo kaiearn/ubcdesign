@@ -380,7 +380,7 @@ function fit(){
   MOBILE = innerWidth <= 760;
   if (MOBILE) { const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sb = parseFloat(cs.paddingBottom) || 0;
     S = innerWidth/390; SH = (innerHeight - st - sb)/S; stage.style.top = st + 'px'; stage.style.width = '390px'; stage.style.height = SH+'px'; stage.style.transform = `scale(${S})`; }
-  else { S = Math.min(innerWidth/1920, innerHeight/1080); SH = 1080; stage.style.top = ''; stage.style.width = ''; stage.style.height = ''; stage.style.transform = `translate(${(innerWidth-1920*S)/2}px,${(innerHeight-1080*S)/2}px) scale(${S})`; }
+  else { S = Math.min(innerWidth/1920, innerHeight/1080); SH = 1080; stage.style.top = ''; stage.style.width = ''; stage.style.height = ''; stage.style.transform = `translate(${(innerWidth-1920*S)/2}px,0px) scale(${S})`;   /* top-anchored, same as the other pages */ }
 }
 addEventListener('resize', fit); fit();
 
