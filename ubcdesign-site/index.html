@@ -19,6 +19,8 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#nav{translate:0 var(--dy,0px)}
+#stage > p[style*="top:1042px"]{translate:0 var(--dy,0px)}
 </style>
 <!-- page transitions: native cross-page fade where supported, scripted fade elsewhere -->
 <style id="page-transitions">
@@ -243,14 +245,16 @@ const grid = $('#grid');
 const el = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
 const drawLine = (x1,y1,x2,y2,op,d,t) => { const l = Math.hypot(x2-x1,y2-y1); const n = el(grid,'line',{x1,y1,x2,y2,stroke:'#0b1c20','stroke-opacity':op,class:'draw'}); n.style.setProperty('--l',l); n.style.setProperty('--d',d+'s'); if(t) n.style.setProperty('--t',t+'s'); return n; };
 const L = 48, COL = 1824/12;
-for (let i = 0; i <= 12; i++) drawLine(L+i*COL, 46, L+i*COL, 1030, i%3===0 ? .08 : .045, .05*i, 1.0);
-[250,550,780].forEach((y,i) => drawLine(0,y,1920,y,.05,.25+i*.12,1.2));
-drawLine(48,46.5,1872,46.5,.35,0,.9); drawLine(48,1030.5,1872,1030.5,.35,.15,.9);
+var colLines = []; for (let i = 0; i <= 12; i++) colLines.push(drawLine(L+i*COL, 46, L+i*COL, 1030, i%3===0 ? .08 : .045, .05*i, 1.0));
+var lowG = el(grid,'g',{});   // everything from the 780 guide down: lifts with the tiles on wide windows
+const lowRow = [250,550,780].map((y,i) => drawLine(0,y,1920,y,.05,.25+i*.12,1.2))[2]; lowG.appendChild(lowRow);
+drawLine(48,46.5,1872,46.5,.35,0,.9); lowG.appendChild(drawLine(48,1030.5,1872,1030.5,.35,.15,.9));
 const sq = (x,y,d) => { const r = el(grid,'rect',{x,y,width:9,height:9,fill:'#0b1c20','fill-opacity':.6,class:'fade'}); r.style.setProperty('--d',d+'s'); };
-sq(44,42,.1); sq(1867,1026,.3);
+sq(44,42,.1); sq(1867,1026,.3); lowG.appendChild(grid.lastChild);
 const CROSS = [[3,250],[6,550],[9,250],[9,780],[3,780],[12,550]];
 const crossG = el(grid,'g',{class:'fade',stroke:'#0b1c20','stroke-opacity':.3}); crossG.style.setProperty('--d','.9s');
-CROSS.forEach(([i,y]) => { const x = L+i*COL; el(crossG,'line',{x1:x-6,y1:y,x2:x+7,y2:y}); el(crossG,'line',{x1:x,y1:y-6,x2:x,y2:y+7}); });
+const crossLow = el(lowG,'g',{class:'fade',stroke:'#0b1c20','stroke-opacity':.3}); crossLow.style.setProperty('--d','.9s');
+CROSS.forEach(([i,y]) => { const x = L+i*COL, g = y === 780 ? crossLow : crossG; el(g,'line',{x1:x-6,y1:y,x2:x+7,y2:y}); el(g,'line',{x1:x,y1:y-6,x2:x,y2:y+7}); });
 const nums = el(grid,'g',{class:'fade','font-size':9,fill:'#0b1c20','fill-opacity':.3,'font-family':'Helvetica Neue,Helvetica,Inter,Arial,sans-serif'}); nums.style.setProperty('--d','.7s');
 for (let i = 0; i < 12; i++) el(nums,'text',{x:L+i*COL+6,y:64}).textContent = String(i+1).padStart(2,'0');
 const circ = el(grid,'circle',{cx:1240,cy:500,r:320,stroke:'#0b1c20','stroke-opacity':.12,'stroke-dasharray':'4 6',class:'fade'}); circ.style.setProperty('--d','1s');
@@ -280,18 +284,20 @@ PAGES.forEach(([label,path,idx],i) => {
 });
 
 // ---------- stage scaling (1920×1080 design, fit to window) ----------
-const stage = $('#stage'); let S = 1, OX = 0, OY = 0;
+const stage = $('#stage'); let S = 1, OX = 0, OY = 0, DY = 0; const LIFT = 170;
 function fit(){
   const W = innerWidth, H = innerHeight;
   const mob = W <= 760;
-  S = mob ? H/1080 : W/1920;   /* same width-based scale as every other page, so the ruler and nav never shift */
-  OX = mob ? W*.55 - 1240*S : 0; OY = 0;
+  /* same width-based scale as every other page, so the ruler and nav never shift. On a window wider than 16:9
+     the lower band (tiles + footer) lifts into the empty space above it so the page fits with no scroll;
+     only past what that space allows (very wide, short windows) does the whole page scale down. */
+  S = mob ? H/1080 : Math.min(W/1920, H/(1080 - LIFT));
+  DY = mob ? 0 : Math.max(-LIFT, Math.min(0, H/S - 1080));
+  OX = mob ? W*.55 - 1240*S : Math.max(0, (W - 1920*S)/2); OY = 0;
   stage.style.transform = `translate(${OX}px,${OY}px) scale(${S})`;
-  /* window wider than 16:9: the 1080 composition is a little taller than the window, so let the page scroll the difference */
-  const tall = !mob && 1080*S > H + 1, de = document.documentElement;
-  stage.style.position = tall ? 'absolute' : ''; stage.style.overflow = tall ? 'clip' : '';   /* orbs stay inside the 1080 frame, no empty scroll below the footer */
-  document.body.style.height = tall ? (1080*S) + 'px' : '';
-  de.style.overflowY = document.body.style.overflowY = tall ? 'auto' : '';
+  stage.style.setProperty('--dy', DY + 'px');
+  stage.style.overflow = DY < 0 ? 'clip' : ''; stage.style.height = DY < 0 ? (1080 + DY) + 'px' : '';
+  if (typeof lowG !== 'undefined') { lowG.setAttribute('transform', `translate(0 ${DY})`); colLines.forEach(l => l.setAttribute('y2', 1030 + DY)); }
   const fx = $('#fx'), dpr = Math.min(devicePixelRatio||1, 2);
   fx.width = Math.round(1920*S*dpr); fx.height = Math.round(1080*S*dpr);
   fxc.setTransform(fx.width/1920,0,0,fx.height/1080,0,0);
@@ -386,7 +392,7 @@ const parts = []; let spawnAt = 0, orbitA = 0;
 function spawn(now){
   const v = Math.random() < .62, dir = Math.random() < .5 ? 1 : -1;
   const sp = 380 + Math.random()*720, len = 40 + Math.random()*110;
-  if (v) { const x = VX[(Math.random()*13)|0]; parts.push({v, c:x, p: dir>0 ? 46-len : 1030+len, dir, sp, len, a:.25+Math.random()*.25}); }
+  if (v) { const x = VX[(Math.random()*13)|0]; parts.push({v, c:x, p: dir>0 ? 46-len : 1030+DY+len, dir, sp, len, a:.25+Math.random()*.25}); }
   else { const y = HY[(Math.random()*3)|0]; parts.push({v, c:y, p: dir>0 ? -len : 1920+len, dir, sp, len, a:.2+Math.random()*.2}); }
   spawnAt = now + 350 + Math.random()*800;
 }
@@ -402,7 +408,7 @@ function drawFx(dt, now){
     if (q.v) { fxc.moveTo(q.c,tail); fxc.lineTo(q.c,head); } else { fxc.moveTo(tail,q.c); fxc.lineTo(head,q.c); }
     fxc.stroke();
     fxc.fillStyle = `rgba(11,28,32,${q.a+.15})`; if (q.v) fxc.fillRect(q.c-1,head-1,2,2); else fxc.fillRect(head-1,q.c-1,2,2);
-    const end = q.v ? 1030 : 1920; if ((q.dir>0 && tail > end) || (q.dir<0 && tail < (q.v?46:0))) parts.splice(i,1);
+    const end = q.v ? 1030+DY : 1920; if ((q.dir>0 && tail > end) || (q.dir<0 && tail < (q.v?46:0))) parts.splice(i,1);
   }
   // a slow marker orbiting the construction circle
   orbitA += dt*.18;
